@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<meta name="robots" content="noindex">
+<title>Jérôme Huet · Daily practice · Fluency Blocks</title>
+<style>
+:root{--paper:#f5f1e6;--card:#fffdf7;--ink:#14213d;--ink2:#3d4a66;--line:#cfc8b4;--accent:#b8400c;--accentbg:#fbeadf;--ok:#17633a;--okbg:#e3f3e8;--bad:#a1161b;--badbg:#fbe6e6;--blue:#1d4e89;--bluebg:#e4edf8;--focus:#0b57d0;--r:10px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background-color:var(--paper);background-image:linear-gradient(rgba(20,33,61,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(20,33,61,.05) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+h1,h2,h3{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;line-height:1.2;margin:0 0 .4em}
+h1{font-size:1.7rem}
+h2{font-size:1.45rem}
+h3{font-size:1.12rem}
+p{margin:0 0 .7em}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:.6em 1em;z-index:10}
+.skip:focus{left:8px;top:8px}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+.top{background:var(--ink);color:#fff;padding:22px 0 18px;border-bottom:6px solid var(--accent)}
+.top .brand{font:600 .78rem/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:#f3c9b0;margin:0 0 .6em}
+.top h1{color:#fff}
+.top .sub{color:#d9deea;margin:0}
+.goal{background:#1e2e52;border:1px solid #3a4c78;border-radius:var(--r);padding:12px 14px;margin-top:14px}
+.goal .lab{font:600 .74rem/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:#f3c9b0;margin:0 0 .35em}
+.goal p{margin:0;color:#fff}
+.chips{list-style:none;padding:0;margin:.6em 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.chips li{border:1px solid #6b7ba6;border-radius:999px;padding:2px 10px;font-size:.84rem;color:#e6eaf5}
+.tabs{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:6px;padding-bottom:6px}
+.tab{flex:0 0 auto;background:none;border:1px solid transparent;border-radius:8px;padding:9px 12px;min-height:44px;font:inherit;font-size:.95rem;color:var(--ink);cursor:pointer}
+.tab:hover{background:var(--bluebg)}
+.tab[aria-current="page"]{background:var(--ink);color:#fff}
+main{padding:18px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:0 0 16px;box-shadow:0 1px 0 rgba(20,33,61,.06)}
+.kicker,.meta{font:500 .8rem/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink2);margin:0 0 .5em}
+.datebar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px}
+.date{font-family:Georgia,serif;font-size:1.15rem;margin:0}
+.strip{display:flex;flex-wrap:wrap;gap:4px;list-style:none;margin:0;padding:0}
+.chip{width:34px;height:34px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 .82rem/1 ui-monospace,Menlo,Consolas,monospace;cursor:pointer}
+.chip.done{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.plan{border:2px solid var(--accent);color:var(--accent)}
+.why{background:var(--accentbg);border-left:4px solid var(--accent);padding:10px 12px;border-radius:0 8px 8px 0;margin:.6em 0 0}
+.banner{background:var(--bluebg);border:1px solid #b7cbe6;border-radius:8px;padding:10px 12px;margin:0 0 14px}
+.sec-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:8px}
+.num{flex:0 0 auto;width:38px;height:38px;border-radius:8px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font:700 1rem/1 ui-monospace,Menlo,Consolas,monospace}
+.sec-head h3{margin:0 0 .15em}
+.sec-head .meta{margin:0}
+.badge{display:inline-block;font:600 .76rem/1.3 ui-monospace,Menlo,Consolas,monospace;border-radius:6px;padding:4px 8px;margin:0 0 .7em}
+.badge.syn{background:#efe6fb;color:#4a2386;border:1px solid #cdb8ee}
+.badge.human{background:var(--okbg);color:var(--ok);border:1px solid #a9d3b8}
+.inst{margin:0 0 .7em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:9px 14px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:#fff;font:inherit;font-size:.95rem;font-weight:600;cursor:pointer;text-decoration:none}
+.btn:hover{background:#22355f}
+.btn.sm{min-height:40px;padding:6px 12px;font-size:.88rem}
+.btn.alt{background:var(--card);color:var(--ink)}
+.btn.alt:hover{background:var(--bluebg)}
+.btn.go{background:var(--accent);border-color:var(--accent)}
+.btn.go:hover{background:#9a350a}
+.btn.warn{background:var(--card);color:var(--bad);border-color:var(--bad)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:.5em 0}
+.phr,.qs,.shadow,.items,.dict,.pairs{margin:0 0 .8em;padding-left:1.4em}
+.phr li,.qs li,.shadow li,.items li,.dict li,.pairs li{margin:0 0 .8em}
+.phr-row{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.en{font-weight:600}
+.fr{display:none;color:var(--ink2);font-style:italic;margin:.25em 0 0}
+.show-fr .fr{display:block}
+div.fr{background:#f3efe2;border:1px dashed var(--line);border-radius:8px;padding:10px 12px;font-style:normal;margin-top:.6em}
+.frbtn{background:none;border:1px dashed var(--ink2);border-radius:8px;min-height:40px;padding:6px 12px;font:inherit;font-size:.88rem;color:var(--ink);cursor:pointer;margin-top:.3em}
+.frbtn:hover{background:#f3efe2}
+.rec{border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:8px;padding:12px;margin:0 0 .9em;background:#fbfaf3}
+.rec-t{margin:0 0 .2em}
+.rec .meta{margin:.5em 0 0}
+.txt,select,textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:1px solid #7d8499;border-radius:8px;padding:10px 12px;min-height:44px}
+textarea{min-height:90px;resize:vertical}
+.qs label,.dict label{display:block;margin-bottom:.3em}
+.ref{display:inline-block;font:600 .76rem/1.3 ui-monospace,Menlo,Consolas,monospace;background:var(--bluebg);color:var(--blue);border-radius:5px;padding:2px 7px;margin-right:6px}
+details.ans,details.more{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:0 0 .8em;background:#fbfaf3}
+details summary{cursor:pointer;font-weight:600;min-height:28px}
+details ol,details ul{margin:.5em 0 0;padding-left:1.3em}
+.tick{display:flex;gap:10px;align-items:flex-start;margin:.35em 0;cursor:pointer}
+.tick input,.opt input{width:22px;height:22px;flex:0 0 auto;margin-top:2px;accent-color:var(--ink)}
+.opts{display:grid;gap:6px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer;background:#fff}
+.q{margin:0 0 .45em}
+.tag{display:inline-block;font:600 .72rem/1.3 ui-monospace,Menlo,Consolas,monospace;background:#ece7d8;color:var(--ink);border-radius:5px;padding:2px 7px;margin:0 4px 4px 0}
+.tag.extra{background:var(--accent);color:#fff}
+.pair-l{display:block;font-weight:600;margin-bottom:.3em}
+.fb{margin:.35em 0 0;font-size:.95rem}
+.fb.ok{color:var(--ok);background:var(--okbg);border-radius:6px;padding:5px 9px}
+.fb.bad{color:var(--bad);background:var(--badbg);border-radius:6px;padding:5px 9px}
+.sum{font-weight:600;margin:.5em 0 0}
+.peek{font-weight:600;color:var(--blue)}
+.rate{display:flex;flex-wrap:wrap;align-items:center;gap:6px;border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.rate-l{font-size:.9rem;color:var(--ink2);margin-right:4px}
+.rbtn{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--ink2);background:#fff;color:var(--ink);font:inherit;font-size:.9rem;cursor:pointer}
+.rbtn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+table.data{border-collapse:collapse;width:100%;margin:.4em 0 1em;font-size:.93rem}
+table.data caption{text-align:left;font:500 .8rem/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--ink2);padding-bottom:4px}
+table.data th,table.data td{border:1px solid var(--line);padding:6px 8px;text-align:left}
+table.data th{background:#ece7d8}
+.tscroll{overflow-x:auto}
+.finish{border:2px solid var(--ink)}
+.hw{background:#f3efe2;border-radius:8px;padding:10px 12px}
+.status{font-weight:600;color:var(--blue);min-height:1.2em}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;text-align:center}
+.stat b{display:block;font:700 1.8rem/1.1 Georgia,serif}
+.stat span{font-size:.85rem;color:var(--ink2)}
+.pyr{display:flex;flex-direction:column;align-items:center;gap:5px;margin:.6em 0 1em}
+.pyr-row{display:flex;gap:5px}
+.blk{width:46px;height:38px;border-radius:5px;border:1px solid var(--ink2);background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;font:600 .82rem/1 ui-monospace,Menlo,Consolas,monospace}
+.blk.done{background:var(--accent);border-color:var(--accent);color:#fff}
+.blk.plan{border:2px dashed var(--accent)}
+.list{list-style:none;padding:0;margin:0}
+.list li{border-top:1px solid var(--line);padding:10px 0;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.list li:first-child{border-top:0}
+.list .t{flex:1 1 240px}
+.list .t b{display:block}
+.st{font:600 .76rem/1.3 ui-monospace,Menlo,Consolas,monospace;border-radius:5px;padding:3px 8px}
+.st.fixed{background:var(--okbg);color:var(--ok)}
+.st.open{background:var(--badbg);color:var(--bad)}
+.st.new{background:#ece7d8;color:var(--ink)}
+.rules{padding-left:1.3em;margin:0 0 1em}
+.rules li{margin:0 0 .6em}
+pre.code{background:#14213d;color:#f5f1e6;border-radius:8px;padding:12px;overflow-x:auto;font:500 .82rem/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap}
+footer{border-top:1px solid var(--line);background:var(--card);padding:16px 0 28px;font-size:.86rem;color:var(--ink2)}
+footer p{margin:0 0 .3em}
+@media (max-width:520px){body{font-size:16px}.stats{grid-template-columns:1fr}.phr-row{align-items:flex-start;flex-direction:column}.blk{width:40px;height:34px}}
+@media print{body{background:#fff;font-size:12pt}.tabs,.btn,.frbtn,.rate,.skip,.strip,.status,.noprint{display:none!important}.top{background:#fff;color:#000;border-bottom:2px solid #000;padding:0 0 8px}.top h1,.top .sub,.top .brand,.goal p,.goal .lab,.chips li{color:#000}.goal{background:#fff;border:1px solid #000}.card{box-shadow:none;border:1px solid #888;break-inside:avoid}details.ans{display:none}main{padding-top:8px}}
+</style>
+</head>
+<body id="artifacts-component-root-html">
+<a class="skip" href="#main">Skip to the practice</a>
+<header class="top">
+<div class="wrap">
+<p class="brand">Fluency Blocks · Le Cercle des Langues</p>
+<h1 id="h-name">Daily practice</h1>
+<p class="sub" id="h-sub"></p>
+<div class="goal" id="h-goal"></div>
+</div>
+</header>
+<nav class="tabs" aria-label="Sections of this page">
+<div class="wrap" id="tabs"></div>
+</nav>
+<main id="main" class="wrap" tabindex="-1"></main>
+<footer>
+<div class="wrap" id="foot"></div>
+</footer>
+<script>
+/* =====================================================================
+   DATA BLOCK · STEPHEN EDITS HERE
+   Everything the learner sees comes from this block.
+   Add a day: copy one object in DATA.days, give it the next id, change the text.
+   Update the profile: edit DATA.student. Log a change: add a line in DATA.version.changes.
+   Recordings: real human recordings with a real URL only. Never add a time code that is not verified.
+   Drill item: {t:"mistake key", q:"question", o:["options"], a:index of the right option} or {t, q, w:["accepted answers"]}.
+   ===================================================================== */
+var DATA = {
+  storageKey: "fb-jerome-huet-daily-v2",
+  email: "stephen.b.lecercledeslangues@gmail.com",
+  cahierUrl: "https://jerome-foundation-blocks.netlify.app/",
+  voice: {lang: "en-GB", slow: 0.8, normal: 1},
+  version: {
+    number: "2.0",
+    date: "4 Dec 2026",
+    changes: [
+      ["4 Dec 2026 · version 2.0", "First daily practice page. It turns Cahier 1 (La fondation des blocs) into 12 days of about 20 minutes, built from the profile of 4 Dec 2026 and the mistakes recorded in class."],
+      ["4 Dec 2026 · recordings", "6 British Council LearnEnglish recordings (4 at B1, 2 at B2) and the BBC programme already named in Cahier 1. Human voices for listening and shadowing. Synthetic voice for phrases and dictation only, with a label."],
+      ["Before · version 1", "Cahier 1: present perfect continuous, describing a table, listening bonus, bootcamp bonus, five irregular verbs."]
+    ],
+    open: [
+      "Bootcamp start day: not confirmed, so this page shows the month only.",
+      "BBC programme: the direct link is not in this page yet. It opens through Cahier 1.",
+      "No recording has time codes. You play the whole recording and use the line numbers."
+    ]
+  },
+  student: {
+    name: "Jérôme Huet",
+    level: "B1+ (B2 not verified)",
+    goal: "Explain your work clearly in English, with the data, AI and tech words you need for your data bootcamp in January 2027.",
+    goals: ["Data, AI and tech vocabulary first", "Tenses for duration: have been + -ing", "Explaining your work clearly"],
+    weak: ["Tense choice for duration", "Question word order"],
+    note: "Data bootcamp in January 2027. The start day is not confirmed."
+  },
+  mistakes: {
+    ppc: {label: "have been + -ing with for / since"},
+    table: {label: "column = variable / field, row = record"},
+    indirect: {label: "indirect question word order"},
+    send: {label: "Will you send me...?"},
+    usedto: {label: "get used to + -ing"},
+    hisher: {label: "his / her"},
+    eldest: {label: "eldest / youngest"},
+    irreg: {label: "irregular verbs"}
+  },
+  recordings: {
+    mof: {title: "Meeting an old friend", level: "B1", src: "British Council LearnEnglish", url: "https://learnenglish.britishcouncil.org/free-resources/listening/b1/meeting-old-friend", note: "No time codes: play the whole recording. Line numbers count each speaker's turn in the transcript on that page, from the top."},
+    sd: {title: "A student discussion", level: "B1", src: "British Council LearnEnglish", url: "https://learnenglish.britishcouncil.org/free-resources/listening/b1/student-discussion", note: "No time codes: play the whole recording. Line numbers count each speaker's turn in the transcript on that page, from the top. Line 1 is the teacher."},
+    alc: {title: "Arriving late to class", level: "B1", src: "British Council LearnEnglish", url: "https://learnenglish.britishcouncil.org/free-resources/listening/b1/arriving-late-class", note: "No time codes: play the whole recording. Line numbers count each speaker's turn in the transcript on that page, from the top."},
+    pc: {title: "A phone call from a customer", level: "B1", src: "British Council LearnEnglish", url: "https://learnenglish.britishcouncil.org/free-resources/listening/b1/phone-call-customer", note: "No time codes: play the whole recording. Line numbers count each speaker's turn in the transcript on that page, from the top."},
+    bn: {title: "Business news", level: "B2", src: "British Council LearnEnglish", url: "https://learnenglish.britishcouncil.org/free-resources/listening/b2/business-news", note: "No time codes: play the whole recording. One speaker: the numbers count the paragraphs and the sentences of the transcript on that page."},
+    opp: {title: "Office party planning", level: "B2", src: "British Council LearnEnglish", url: "https://learnenglish.britishcouncil.org/free-resources/listening/b2/office-party-planning", note: "No time codes: play the whole recording. Line numbers count each speaker's turn in the transcript on that page, from the top."},
+    bbc: {title: "Is aircon the answer to a heating world?", level: "intermediate, 6 minutes", src: "BBC Learning English · 6 Minute English · 29 October 2026", url: "", viaLabel: "Open Cahier 1 (the BBC links are in the listening bonus)", note: "The direct link is not in this page yet: Stephen will add it. For now, open Cahier 1 and use the two links in the listening bonus (episode page and transcript). No time codes and no line numbers: find the sentences by ear."}
+  },
+  table: {
+    caption: "Your practice table from Cahier 1, Bloc B",
+    head: ["Building", "Year", "Cost (€)", "Energy saving (%)"],
+    rows: [["Town hall", "1958", "120 000", "35"], ["School", "1974", "95 000", "28"], ["Gymnasium", "1983", "88 500", "missing"], ["Library", "2001", "60 000", "42"]]
+  },
+  times: [3, 5, 3, 3, 2, 2, 2],
+  sections: [
+    {t: "Essential phrases", a: "listen, then say each phrase aloud twice", badge: "syn", fr: "Écoutez chaque phrase (voix de synthèse), puis dites-la deux fois à voix haute. Remplacez ensuite la durée, la date ou le projet par les vôtres."},
+    {t: "Listening", a: "play the whole recording, then answer 3 questions", fr: "Ouvrez l'enregistrement dans un nouvel onglet et écoutez-le en entier, sans lire la transcription. Répondez ensuite en anglais. Il n'y a pas de minutage : les numéros de ligne correspondent aux prises de parole dans la transcription de la page."},
+    {t: "Shadowing", a: "replay each line and speak with the speaker, twice", badge: "human", fr: "Le shadowing se fait uniquement avec une vraie voix. Relancez l'enregistrement, arrêtez-vous après la ligne indiquée, revenez en arrière et parlez en même temps que la personne, deux fois, avec le même rythme."},
+    {t: "Dictation", a: "listen, write 3 sentences, check", badge: "syn", fr: "Dictée avec une voix de synthèse (ordinateur). Écoutez, écrivez la phrase, puis vérifiez. Vous pouvez réécouter autant de fois que nécessaire."},
+    {t: "Word pairs", a: "match 5 pairs, check", fr: "Associez chaque mot à son synonyme ou à un mot de la même famille, puis vérifiez."},
+    {t: "My mistakes", a: "answer each question, check", fr: "Ces questions viennent de vos propres erreurs notées en cours. Répondez, puis vérifiez. Vos erreurs décident du programme du jour suivant."},
+    {t: "Speaking", a: "speak aloud, then tick the self-check", fr: "Parlez à voix haute, sans lire. Les notes sont facultatives : des mots, pas des phrases. Cochez ensuite votre auto-évaluation."}
+  ],
+  days: [
+    {id: 1, title: "For or since: say how long", rec: "mof",
+      why: "Your first recorded mistake is the present perfect continuous with for and since ('the team has been preparing...'). Cahier 1 gave you the rule in Bloc A. Day 1 makes it spoken and fast, with the sentences of your own project.",
+      fr: "for + une durée (for two years) ; since + un point de départ (since March). Le français dit « depuis » dans les deux cas : c'est pour cela que l'erreur revient.",
+      phrases: [
+        ["I've been working on this refurbishment project for two years.", "Je travaille sur ce projet de réhabilitation depuis deux ans."],
+        ["The team has been preparing the invitation to tender since March.", "L'équipe prépare l'appel d'offres depuis mars."],
+        ["We've been collecting energy data for several months.", "Nous collectons des données énergétiques depuis plusieurs mois."],
+        ["I've been analysing public spending data since 2024.", "J'analyse les données de la dépense publique depuis 2024."],
+        ["How long have you been working on it?", "Depuis combien de temps travaillez-vous dessus ?"],
+        ["For six months. Since March.", "Depuis six mois. Depuis mars."]
+      ],
+      listen: {task: "First time with this recording. Play it once, all of it, without reading. Listen for the word 'for' and the time words after it.", q: [
+        ["How long was Selina in London?", "For a couple of years. It is finished, so she uses the past simple.", "line 10"],
+        ["How long has Selina been back?", "For almost five months. It is still true, so she uses the present perfect.", "line 14"],
+        ["How long is it since the two friends last met?", "At least fifteen years.", "line 5"]
+      ]},
+      shadow: [["line 3, last sentence", "How have you been?"], ["line 10, first sentence", "I was in London for a couple of years."], ["line 14, sentences 1 and 2", "So, I came back. I've been back now for almost five months."]],
+      dictation: [["I've been learning English for six months."], ["We've been preparing the invitation to tender since January."], ["They've been renovating the building for a year."]],
+      pairs: [["refurbishment", "renovation"], ["an invitation to tender", "a call for tenders"], ["to collect data", "to gather data"], ["to analyse", "an analysis"], ["a figure", "a number"]],
+      drill: [
+        {t: "ppc", q: "I ___ on this project for two years, and I am still on it.", o: ["work", "am working", "have been working"], a: 2},
+        {t: "ppc", q: "We've been collecting the figures ___ January.", o: ["for", "since"], a: 1},
+        {t: "ppc", q: "I've been learning English ___ six months.", o: ["for", "since"], a: 0},
+        {t: "ppc", q: "The team ___ the invitation to tender since March.", o: ["has been preparing", "is preparing", "prepares"], a: 0},
+        {t: "ppc", q: "She has been ___ (manage) the team since June.", w: ["managing"]},
+        {t: "ppc", q: "Choose the correct question.", o: ["How long you have been learning English?", "How long have you been learning English?", "How long do you learn English?"], a: 1}
+      ],
+      speak: {task: "Say three true sentences about your work with 'I've been' + verb in -ing: one with for, one with since. Then ask one question aloud with 'How long have you been...?'.", check: ["I used have or has + been + verb in -ing.", "I used for with a length of time.", "I used since with a starting point.", "I spoke without reading."], stretch: "Speak for 45 seconds about your project, no notes: what you have been doing, for how long, and since when."},
+      homework: "Cahier 1, activity A6: say the 5 English translations aloud, without looking at the correction. 5 minutes."},
+    {id: 2, title: "Your table: a row is a record, a column is a variable", rec: "sd", showTable: true,
+      why: "In class you mixed the two: a column is a variable (or field), a row is a record. A data bootcamp uses these four words every day. Day 2 fixes them on your own buildings table from Cahier 1, Bloc B.",
+      fr: "Une ligne = a row = un enregistrement (a record). Une colonne = a column = une variable ou un champ (a variable, a field). L'unité appartient à la colonne.",
+      phrases: [
+        ["This is my table of renovation projects.", "Voici mon tableau de projets de rénovation."],
+        ["Each row is a record: one building.", "Chaque ligne est un enregistrement : un bâtiment."],
+        ["Each column is a variable, also called a field.", "Chaque colonne est une variable, aussi appelée champ."],
+        ["The third column is the cost, in euros.", "La troisième colonne est le coût, en euros."],
+        ["The energy saving is a percentage.", "L'économie d'énergie est un pourcentage."],
+        ["There is a missing value for the gymnasium.", "Il y a une valeur manquante pour le gymnase."]
+      ],
+      listen: {task: "Two students compare Mars and Earth with figures and units, as you compare buildings. Play it once, all of it. Listen for the numbers.", q: [
+        ["Which unit do they use for distances in space?", "Astronomical units.", "line 6"],
+        ["How big is Mars, compared with Earth?", "About half the size of Earth.", "line 10"],
+        ["How much of Earth is water?", "70 per cent.", "line 15"]
+      ]},
+      shadow: [["line 7, first sentence", "I see what you mean."], ["line 10, last sentence", "Mars is about half the size of Earth."], ["line 20, last sentence", "It says Mars has about 38 per cent of Earth's gravity."]],
+      dictation: [["Each row is a building."], ["The second column is the year of construction."], ["The unit of the cost is the euro."]],
+      pairs: [["a row", "a record"], ["a column", "a variable"], ["a dataset", "a structured collection of data"], ["a missing value", "an empty cell"], ["a percentage", "per cent"]],
+      drill: [
+        {t: "table", q: "In your table, the town hall, the school and the library are three ___.", o: ["columns", "rows", "units"], a: 1},
+        {t: "table", q: "Year, cost and energy saving are three ___.", o: ["records", "variables", "rows"], a: 1},
+        {t: "table", q: "One row = one ___.", o: ["record", "field", "variable"], a: 0},
+        {t: "table", q: "In a database, another word for a column is ___.", o: ["a field", "a record", "a figure"], a: 0},
+        {t: "indirect", q: "Can you explain ___?", o: ["what is a missing value", "what a missing value is"], a: 1},
+        {t: "ppc", q: "I've been building this dataset ___ March.", o: ["for", "since"], a: 1}
+      ],
+      speak: {task: "Describe the table above in four steps, as in Cahier 1: name it, say what each row is, name two columns with their unit, add one comment. About 60 seconds.", check: ["I said 'Each row is...' for the buildings.", "I named two columns and their unit.", "I used record and variable the right way.", "I talked about the missing value."], stretch: "Add two sentences: 'I've been building this dataset since...' and one surprising figure."},
+      homework: "Cahier 1, activity C1: say your four sentences about your own table aloud, then add 'Each row is a record'. 5 minutes."},
+    {id: 3, title: "Ask in class: What does it mean? Can you explain what it means?", rec: "alc",
+      why: "Question word order is one of your two weak points, and the indirect question is on your list of recorded mistakes. In January you will ask a trainer questions all day. This recording is a real class where a student asks what a term means.",
+      fr: "Question directe : auxiliaire avant le sujet (What does SEO mean?). Question indirecte : pas d'inversion, sujet puis verbe (Can you explain what SEO means?).",
+      phrases: [
+        ["What does this term mean?", "Que veut dire ce terme ?"],
+        ["Can you explain what a missing value is?", "Pouvez-vous expliquer ce qu'est une valeur manquante ?"],
+        ["Could you tell me where the dataset is?", "Pourriez-vous me dire où se trouve le jeu de données ?"],
+        ["Do you know how long the prep work takes?", "Savez-vous combien de temps prend le travail préparatoire ?"],
+        ["I'm sorry, I didn't catch that.", "Désolé, je n'ai pas compris."],
+        ["I don't know what this column means.", "Je ne sais pas ce que signifie cette colonne."]
+      ],
+      listen: {task: "A student arrives late and asks his neighbour questions. Play it once, all of it. Listen for his questions.", q: [
+        ["When do the students get their mid-term tests back?", "Next Tuesday.", "lines 6 and 8"],
+        ["What does SEO mean?", "Search engine optimisation.", "line 16"],
+        ["What is this class really about?", "Software engineering.", "line 26"]
+      ]},
+      shadow: [["line 7", "I'm sorry, I didn't catch that. When do we get them?"], ["line 13", "What does SEO mean?"], ["line 15, last sentence", "This is all about SEO but he hasn't said what it means."]],
+      dictation: [["Can you explain what a column is?"], ["What does this term mean?"], ["He hasn't said what it means."]],
+      pairs: [["to explain", "an explanation"], ["hands-on", "practical"], ["a challenge", "a practical exercise to solve"], ["an intake", "a group of students starting together"], ["prep work", "the work you finish before the course starts"]],
+      drill: [
+        {t: "indirect", q: "Can you tell me where ___?", o: ["is the file", "the file is"], a: 1},
+        {t: "indirect", q: "Do you know what ___?", o: ["does this term mean", "this term means"], a: 1},
+        {t: "indirect", q: "Direct question: What ___?", o: ["this column means", "does this column mean"], a: 1, n: "A direct question needs do or does before the subject."},
+        {t: "indirect", q: "I don't know how long ___.", o: ["does the bootcamp last", "the bootcamp lasts"], a: 1},
+        {t: "indirect", q: "Could you explain why ___?", o: ["is this value missing", "this value is missing"], a: 1},
+        {t: "ppc", q: "How long ___ on this project?", o: ["you have been working", "have you been working"], a: 1}
+      ],
+      speak: {task: "Ask a trainer three questions aloud, as in Cahier 1, E4: one about the prep work, one about the datasets, one about your own work data. Make two of them indirect: 'Can you explain...', 'Could you tell me...'.", check: ["My direct question has do, does or have before the subject.", "My indirect questions have the subject before the verb.", "I used one phrase from Section 1.", "I spoke without reading."], stretch: "Add a fourth question that starts with 'Do you know if...' about using your own work data."},
+      homework: "Cahier 1, activity E4: write your three questions for a trainer, then say each one twice. 5 minutes."},
+    {id: 4, title: "Ask for a file: Will you send me...?", rec: "pc",
+      why: "'Will you send me...?' is on your list of recorded mistakes. In a data project you ask for files, figures and confirmations every day. Today you fix the order (send + person + thing) and you learn the polite steps.",
+      fr: "send + personne + chose, sans « to » : Will you send me the file? Du plus direct au plus poli : Will you... / Can you... / Could you... ?",
+      phrases: [
+        ["Will you send me the dataset?", "Voulez-vous bien m'envoyer le jeu de données ?"],
+        ["Can you send me the energy figures for the school?", "Pouvez-vous m'envoyer les chiffres énergétiques de l'école ?"],
+        ["Could you send me the file by Friday?", "Pourriez-vous m'envoyer le fichier d'ici vendredi ?"],
+        ["Can you send me a quick email confirmation?", "Pouvez-vous m'envoyer une confirmation rapide par e-mail ?"],
+        ["I'll email you the table this afternoon.", "Je vous envoie le tableau par e-mail cet après-midi."],
+        ["I'm not sure if I can share this data.", "Je ne suis pas sûr de pouvoir partager ces données."]
+      ],
+      listen: {task: "A customer phones a supplier and asks for two things. Play it once, all of it. Listen for the requests.", q: [
+        ["What does Andrea need?", "An extension on the payment terms: 60 days, not 30.", "line 6"],
+        ["Why does Junko say yes in the end?", "Andrea places a new order and her customer pays on delivery, so the cash flow problem will be solved.", "lines 8 to 11"],
+        ["What does Andrea ask Junko to send?", "A quick email confirmation of the payment terms extension.", "line 14"]
+      ]},
+      shadow: [["line 7, first sentence", "I'm not sure if I can do that, Andrea."], ["line 14, last sentence", "Can you send me a quick email confirmation of the payment terms extension?"], ["line 16", "Great. And I'll email you the new order."]],
+      dictation: [["Will you send me the dataset?"], ["Could you send me the file by Friday?"], ["I'll email you the new order."]],
+      pairs: [["a file", "a document"], ["to confirm", "a confirmation"], ["to extend", "an extension"], ["to deliver", "a delivery"], ["an invoice", "a bill"]],
+      drill: [
+        {t: "send", q: "Choose the correct request.", o: ["Will you send me the file?", "Will you send to me the file?", "You will send me the file?"], a: 0},
+        {t: "send", q: "Could you ___?", o: ["send the figures me", "send me the figures", "send to me the figures"], a: 1},
+        {t: "send", q: "Which request is the most polite?", o: ["Send me the table.", "Will you send me the table?", "Could you send me the table, please?"], a: 2},
+        {t: "indirect", q: "I'm not sure if ___ share it.", o: ["can I", "I can"], a: 1},
+        {t: "irreg", q: "We have ___ (spend) too much time on manual reports this year.", w: ["spent"]},
+        {t: "ppc", q: "I ___ for your email since Monday.", o: ["wait", "have been waiting", "am waiting"], a: 1}
+      ],
+      speak: {task: "The energy saving for the gymnasium is missing in your table. Phone a colleague, aloud: say who you are, ask for the figure, ask for an email confirmation, say thank you. Four sentences.", check: ["I said send + me + the thing, with no 'to'.", "I used 'Could you...' one time.", "I said what I will do next with 'I'll...'.", "I spoke without reading."], stretch: "Do the call again. This time your colleague is not sure: answer 'I'm not sure if...' and suggest a date."},
+      homework: "Cahier 1, activity B4: answer the three questions aloud, then ask for the missing gymnasium figure with 'Could you send me...?'. 5 minutes."},
+    {id: 5, title: "Say your numbers: per cent, euros, years", rec: "sd", showTable: true,
+      why: "Explaining your work clearly means saying figures without stopping: 120 000 euros, 35 per cent, 1958. Your table has all three types. You know the student discussion from Day 2, so today you can listen only for the numbers.",
+      fr: "per cent ne prend jamais de s (thirty-five per cent). Après un nombre, thousand et million non plus (ninety-five thousand euros). Les années se disent en deux parties : nineteen fifty-eight. 2001 : two thousand and one.",
+      phrases: [
+        ["The cost is one hundred and twenty thousand euros.", "Le coût est de 120 000 euros."],
+        ["The energy saving is thirty-five per cent.", "L'économie d'énergie est de 35 %."],
+        ["The town hall was built in nineteen fifty-eight.", "La mairie a été construite en 1958."],
+        ["The library has the highest energy saving: forty-two per cent.", "La bibliothèque a la plus forte économie d'énergie : 42 %."],
+        ["The school cost ninety-five thousand euros, while the library cost sixty thousand.", "L'école a coûté 95 000 euros, alors que la bibliothèque en a coûté 60 000."],
+        ["The library cost half as much as the town hall.", "La bibliothèque a coûté deux fois moins que la mairie."]
+      ],
+      listen: {task: "Second time with this recording. Play it all again. Each time you hear a number, say it aloud just after the speaker.", q: [
+        ["How far is Mars from the Sun, in kilometres?", "About 228 million kilometres.", "line 5"],
+        ["How far is Mars from the Sun, in astronomical units?", "1.3 astronomical units.", "line 6"],
+        ["How much of Earth's gravity does Mars have?", "About 38 per cent.", "line 20"]
+      ]},
+      shadow: [["line 5, last sentence", "It says here it's about 228 million kilometres, while Earth is about 150 million."], ["line 11, last sentence", "Earth's day is 24 hours but Mars's is about half an hour longer."], ["line 17, last sentence", "It's got about one per cent as much air as Earth."]],
+      dictation: [["Mars is about half the size of Earth."], ["The third column is the cost, in euros."], ["The energy saving is thirty-five per cent.", "The energy saving is 35 per cent."]],
+      pairs: [["to save energy", "an energy saving"], ["half", "fifty per cent"], ["about", "approximately"], ["to compare", "a comparison"], ["high", "the highest"]],
+      drill: [
+        {t: "table", q: "'In euros' is the unit of a ___: every value in it uses the same unit.", o: ["column", "row"], a: 0},
+        {t: "irreg", q: "The town hall was ___ (build) in 1958.", w: ["built"]},
+        {t: "irreg", q: "I ___ (find) a missing value in the cost column yesterday.", w: ["found"]},
+        {t: "eldest", q: "Which building is the ___? The town hall, 1958.", o: ["oldest", "eldest"], a: 0, n: "Eldest is for people in a family. For buildings, say oldest."},
+        {t: "eldest", q: "In a family: 'I was born first. I am the ___ of three children.'", o: ["eldest", "youngest", "most old"], a: 0},
+        {t: "ppc", q: "We ___ energy data for several months.", o: ["collect", "have been collecting", "are collecting"], a: 1}
+      ],
+      speak: {task: "Read the table above aloud. For each building, say the year, the cost and the energy saving. Then compare two buildings with 'while'. About 60 seconds.", check: ["I said 'per cent' with no s.", "I said 'thousand' with no s.", "I said the years in two parts: nineteen fifty-eight.", "I compared two buildings with 'while'."], stretch: "Add two comparisons with 'half as much as' and 'the highest'."},
+      homework: "Cahier 1, activity B1: read the small table aloud with all the numbers, then answer question 5 in a full sentence. 4 minutes."},
+    {id: 6, title: "Finished or still true? Past simple and present perfect", rec: "mof",
+      why: "Tense choice for duration is your first weak point, and you asked for a method for irregular verbs. Today uses the Cahier 1 method (five verbs, table closed, from memory) and the recording from Day 1, where one speaker uses both tenses with 'for'.",
+      fr: "Période terminée : past simple (I was in London for two years). Encore vrai aujourd'hui : present perfect (I've been back for five months). His et her s'accordent avec la personne qui possède, pas avec la chose possédée.",
+      phrases: [
+        ["Yesterday, I built a new chart for the energy report.", "Hier, j'ai construit un nouveau graphique pour le rapport sur l'énergie."],
+        ["I've built three tables so far.", "J'ai construit trois tableaux jusqu'ici."],
+        ["Last week, I spent two hours on the energy data.", "La semaine dernière, j'ai passé deux heures sur les données énergétiques."],
+        ["I've found three errors so far.", "J'ai trouvé trois erreurs jusqu'ici."],
+        ["The local authority has made a decision about the building.", "La collectivité a pris une décision au sujet du bâtiment."],
+        ["I've taken photos of the refurbishment site.", "J'ai pris des photos du chantier de réhabilitation."]
+      ],
+      listen: {task: "Second time with this recording. Play it all again. This time, listen to the tense each time you hear 'for'.", q: [
+        ["Line 10: 'I was in London for a couple of years.' Is Selina in London now?", "No. The period is finished: past simple.", "line 10"],
+        ["Line 14: 'I've been back now for almost five months.' Is she still back?", "Yes. It is still true: present perfect.", "line 14"],
+        ["What have Patrick and his wife just celebrated?", "Their tenth anniversary.", "line 17"]
+      ]},
+      shadow: [["line 4, last sentence", "I haven't seen you for ... how long?"], ["line 17, last sentence", "We've just celebrated our tenth anniversary."], ["line 19, sentences 1 and 2", "I don't think you know her. Her name's Marigold."]],
+      dictation: [["I was in London for a couple of years."], ["I've been back now for almost five months."], ["I've found three errors so far."]],
+      pairsNote: "Today the pairs are verb and past participle. The method from Cahier 1: read the five pairs, cover them, say base, past simple and participle aloud, then check. Five verbs only. Past simple of take: took.",
+      pairs: [["build", "built"], ["spend", "spent"], ["find", "found"], ["make", "made"], ["take", "taken"]],
+      drill: [
+        {t: "irreg", q: "I ___ (take) photos of the site last week.", w: ["took"]},
+        {t: "irreg", q: "I've ___ (take) photos of the site.", w: ["taken"]},
+        {t: "ppc", q: "I ___ a consultant since 2015, and I still am.", o: ["am", "have been", "was"], a: 1},
+        {t: "ppc", q: "I ___ on the impact assessment for six months, and I finished it in June.", o: ["worked", "have been working"], a: 0, n: "Finished period: past simple, even with 'for'."},
+        {t: "hisher", q: "Patrick is married. ___ wife's name is Marigold.", o: ["His", "Her"], a: 0, n: "The owner is Patrick, a man: his."},
+        {t: "hisher", q: "Selina lives with ___ parents.", o: ["his", "her"], a: 1},
+        {t: "eldest", q: "In a family: 'I was born last. I am the ___.'", o: ["eldest", "youngest", "most young"], a: 1}
+      ],
+      speak: {task: "Say four sentences about your project, as in Cahier 1, F3: one finished action (yesterday, last week), one result up to now (so far, this year), one finished period with 'for', one period that is still true with 'for'.", check: ["Finished time: I used the past simple.", "Up to now: I used have or has + participle.", "I used two of the five irregular verbs.", "I spoke without reading."], stretch: "Tell the story of one week of your project in 45 seconds: what you did, and what you have finished so far."},
+      homework: "Cahier 1, activity F1: close the table and write the two forms of the five verbs from memory. 3 minutes."},
+    {id: 7, title: "First AI words, on your own table", rec: "alc", showTable: true,
+      why: "Data, AI and tech vocabulary is your top priority, and Cahier 1 gave you the six table words only. Today you add five AI words and you use each one on your buildings table, so that they are not abstract.",
+      fr: "a model = un modèle ; to train = entraîner ; to predict = prédire ; a feature = une variable d'entrée (une colonne que le modèle utilise) ; the target = la cible (la colonne à prédire).",
+      phrases: [
+        ["A model learns from past data.", "Un modèle apprend à partir de données passées."],
+        ["We train the model on past renovation projects.", "Nous entraînons le modèle sur des projets de rénovation passés."],
+        ["The model predicts the energy saving of a building.", "Le modèle prédit l'économie d'énergie d'un bâtiment."],
+        ["The year and the cost are features: the columns the model uses.", "L'année et le coût sont des variables d'entrée : les colonnes que le modèle utilise."],
+        ["The energy saving is the target: the column we want to predict.", "L'économie d'énergie est la cible : la colonne que nous voulons prédire."],
+        ["Before training, we deal with the missing values.", "Avant l'entraînement, nous traitons les valeurs manquantes."]
+      ],
+      listen: {task: "Second time with this recording. The student asks what a term means. Play it all again, then do the same with an AI word.", q: [
+        ["Which exact question does Student 1 ask about SEO?", "What does SEO mean?", "line 13"],
+        ["When did the teacher explain it?", "Before Student 1 got there.", "line 20"],
+        ["Now ask the same question about the word 'feature'. Write it.", "What does 'feature' mean?", "your own question, on the model of line 13"]
+      ]},
+      shadow: [["line 13", "What does SEO mean?"], ["line 20", "He explained it before you got here."], ["line 25, first sentence", "I don't get it."]],
+      dictation: [["We train the model on past projects."], ["The model predicts the energy saving."], ["What does this term mean?"]],
+      pairs: [["to predict", "a prediction"], ["to train a model", "training data"], ["a feature", "an input variable"], ["the target", "the column to predict"], ["to learn", "machine learning"]],
+      drill: [
+        {t: "table", q: "For a model, each ___ is one example to learn from: one building.", o: ["row", "column"], a: 0},
+        {t: "table", q: "A feature is a ___ of the table.", o: ["row", "column", "unit"], a: 1},
+        {t: "indirect", q: "Can you explain what ___?", o: ["a feature is", "is a feature"], a: 0},
+        {t: "indirect", q: "Do you know which column ___?", o: ["the model predicts", "does the model predict"], a: 0},
+        {t: "ppc", q: "We ___ the model since this morning.", o: ["train", "have been training", "are training"], a: 1},
+        {t: "irreg", q: "We have ___ (build) a first model.", w: ["built"]}
+      ],
+      speak: {task: "Explain to a classmate, in five sentences, what a model could do with the table above. Use: row, feature, target, train, predict.", check: ["I said that each row is one building.", "I said that a feature is a column.", "I said 'train the model on'.", "I said 'predicts' with the s."], stretch: "Add one problem: the missing value. Say what you do before training."},
+      homework: "Cahier 1, Bloc B, the six table words: read them aloud, then write today's five AI words in your notebook with one sentence each about your table. 6 minutes."},
+    {id: 8, title: "Energy words from your job: passive cooling, shading, the grid", rec: "bbc", times: [3, 6, 3, 3, 2, 2, 2],
+      why: "Cahier 1 gave you a BBC programme where two words of your job are explained: passive cooling and shading. To explain your work clearly you need to say them, not only read them. You also work on 'get used to' + verb in -ing, a recorded mistake.",
+      fr: "get used to + verbe en -ing : ici « to » est une préposition, pas la marque de l'infinitif (I'm getting used to explaining). passive cooling = rafraîchissement passif ; shading = ombrage ; the grid = le réseau électrique.",
+      phrases: [
+        ["Passive cooling is where you cool a building down without using a lot of energy.", "Le rafraîchissement passif consiste à rafraîchir un bâtiment sans utiliser beaucoup d'énergie."],
+        ["Heat from the sun can be blocked by shading.", "La chaleur du soleil peut être bloquée par l'ombrage."],
+        ["The grid is the network that distributes electricity.", "Le réseau est ce qui distribue l'électricité."],
+        ["I'm getting used to explaining these terms in English.", "Je m'habitue à expliquer ces termes en anglais."],
+        ["The team is getting used to working with the new dataset.", "L'équipe s'habitue à travailler avec le nouveau jeu de données."],
+        ["We've been measuring the energy saving since the renovation.", "Nous mesurons l'économie d'énergie depuis la rénovation."]
+      ],
+      listen: {task: "This is the BBC programme from Cahier 1. You know it. Play it all again (6 minutes) and catch the three definitions.", q: [
+        ["What is passive cooling?", "You cool your house down without using a lot of energy.", "Cahier 1, D4, sentence 1"],
+        ["Give one example of shading.", "Trees, curtains or blinds.", "Cahier 1, D4, sentence 2"],
+        ["What is the grid?", "The network that distributes electricity.", "Cahier 1, D4, sentence 3"]
+      ]},
+      shadow: [["Cahier 1, D4, sentence 1", "Passive cooling is where you cool your house down without using a lot of energy."], ["Cahier 1, D4, sentence 2", "Heat from the sun can be blocked by shading, with trees, curtains or blinds."], ["Cahier 1, D4, sentence 3", "The grid is the network that distributes electricity."]],
+      dictation: [["The grid is the network that distributes electricity."], ["I'm getting used to explaining my work in English."], ["Heat from the sun can be blocked by shading."]],
+      pairs: [["to cool", "cooling"], ["shading", "blocking the Sun's light and heat"], ["the grid", "the electricity network"], ["power", "energy"], ["to distribute", "distribution"]],
+      drill: [
+        {t: "usedto", q: "I'm getting used to ___ in English.", o: ["present", "presenting", "presented"], a: 1},
+        {t: "usedto", q: "You will get used to ___ with big datasets.", o: ["work", "working"], a: 1},
+        {t: "usedto", q: "Choose the correct sentence.", o: ["I am used to read tables.", "I am used to reading tables."], a: 1},
+        {t: "usedto", q: "She is used to ___ the figures every Monday.", o: ["check", "checking"], a: 1},
+        {t: "ppc", q: "They ___ the building for a year, and the work continues.", o: ["renovate", "have been renovating"], a: 1},
+        {t: "hisher", q: "A classmate presents a man: 'This is Paul. ___ project is about transport data.'", o: ["His", "Her"], a: 0}
+      ],
+      speak: {task: "Explain passive cooling and shading to a classmate who is not in your field. Three sentences for each word, with one example from a building you know.", check: ["I gave one definition with 'is where you...'.", "I gave one real example.", "I used 'get used to' + verb in -ing one time.", "I spoke without reading."], stretch: "Add the grid: explain in two sentences why air conditioning is a problem for it."},
+      homework: "Cahier 1, activity D3: find the six words of the programme from their definitions, then say each one in a sentence about a building. 6 minutes."},
+    {id: 9, title: "Describe a change: an increase of, above forecast", rec: "bn",
+      why: "At B1+ you can describe a table. The next step in explaining your work is to describe a change between two figures. This recording is B2, harder than the others, but its figures follow the same pattern as your energy savings.",
+      fr: "Avec le nom : an increase of 11 per cent. Avec le verbe : to increase by 11 per cent, to fall by 28 per cent. above forecast = supérieur aux prévisions.",
+      phrases: [
+        ["Energy use fell by twenty-eight per cent after the renovation of the school.", "La consommation d'énergie a baissé de 28 % après la rénovation de l'école."],
+        ["The saving for the library is seven points higher than for the town hall.", "L'économie pour la bibliothèque est supérieure de sept points à celle de la mairie."],
+        ["The result is above forecast.", "Le résultat est supérieur aux prévisions."],
+        ["This represents an increase of eleven per cent over last year.", "Cela représente une hausse de 11 % par rapport à l'année dernière."],
+        ["There has been a slight change in the figures.", "Il y a eu un léger changement dans les chiffres."],
+        ["There are a number of reasons for this result.", "Il y a plusieurs raisons à ce résultat."]
+      ],
+      listen: {task: "First B2 recording: three short news items with figures. Play it once, all of it. Do not try to catch everything: listen for the figures.", q: [
+        ["What was the voter turnout?", "54.5 per cent.", "paragraph 1, sentence 3"],
+        ["Were ONK's quarterly results above or below forecast?", "Above forecast.", "paragraph 2, sentence 1"],
+        ["Which trend is increasing?", "Using cashless payment options.", "paragraph 3, sentence 2"]
+      ]},
+      shadow: [["paragraph 1, sentence 3", "Overall, a 54.5 per cent voter turnout was registered."], ["paragraph 3, sentence 2", "The nationwide trend of using cashless payment options is increasing."], ["paragraph 3, sentence 3", "There are a number of reasons for this development."]],
+      dictation: [["There are a number of reasons for this development."], ["The result is above forecast."], ["This represents an increase of eleven per cent.", "This represents an increase of 11 per cent."]],
+      pairs: [["an increase", "a rise"], ["a decrease", "a fall"], ["a forecast", "a prediction"], ["a trend", "a general direction"], ["slight", "small"]],
+      drill: [
+        {t: "ppc", q: "Costs ___ since 2024, and they are still going up.", o: ["increase", "have been increasing", "are increasing"], a: 1},
+        {t: "ppc", q: "The trend has been increasing ___ three years.", o: ["for", "since"], a: 0},
+        {t: "irreg", q: "The team ___ (make) a forecast last month.", w: ["made"]},
+        {t: "irreg", q: "We have ___ (find) a slight change in the figures.", w: ["found"]},
+        {t: "table", q: "The year of construction is a ___, not a record.", o: ["variable", "row"], a: 0},
+        {t: "indirect", q: "Can you tell me why ___?", o: ["did the cost increase", "the cost increased"], a: 1}
+      ],
+      speak: {task: "Describe one change in the figures of your project, in four sentences: the figure before, the figure after, the change in per cent, one reason.", check: ["With the noun, I said 'an increase of' or 'a decrease of'.", "With the verb, I said 'by': fell by, increased by.", "I gave one reason with 'because'.", "I spoke without reading."], stretch: "Add 'This represents...' and say if the result is above or below forecast."},
+      homework: "Cahier 1, activity C2: prepare your one-minute monologue and add one sentence with 'This represents an increase of...'. 6 minutes."},
+    {id: 10, title: "Budget, problem, options", rec: "opp",
+      why: "Explaining your work is also explaining a problem and its options to a client, as you do around an invitation to tender. This B2 phone call does exactly that, with a budget and percentages. It also has 'Could you send me...?', the polite step after 'Will you send me...?'.",
+      fr: "within the budget = dans le budget ; to exceed, to go over the budget = dépasser le budget ; to stretch the budget by ten per cent = étendre le budget de 10 %. Question indirecte : I don't know what options we have.",
+      phrases: [
+        ["It's within the budget you gave me.", "C'est dans le budget que vous m'avez donné."],
+        ["We can stretch the budget by about ten per cent.", "Nous pouvons étendre le budget d'environ 10 %."],
+        ["If we exceed the budget, other areas will have to be cut.", "Si nous dépassons le budget, il faudra réduire d'autres postes."],
+        ["So what other options do we have?", "Alors, quelles autres options avons-nous ?"],
+        ["Sorry if I wasn't being clear.", "Désolé si je n'ai pas été clair."],
+        ["Could you send me over some photos of the site?", "Pourriez-vous m'envoyer quelques photos du chantier ?"]
+      ],
+      listen: {task: "Second B2 recording: an event planner explains a problem and gives options. Play it once, all of it. Listen for the problem, then the options.", q: [
+        ["What is the problem with the baby grand piano?", "It is too wide for the entrance doorway.", "line 10"],
+        ["By how much can Ayako stretch the budget?", "By about ten per cent.", "line 17"],
+        ["How much would the crane option add to the budget?", "A further fifty per cent.", "line 18"]
+      ]},
+      shadow: [["line 18, sentence 2", "Sorry if I wasn't being clear."], ["line 19, last sentence", "So what other options do we have?"], ["line 23, last sentence", "Could you send me over some photos of it?"]],
+      dictation: [["It's within the budget you gave me."], ["Could you send me the cost of each option?"], ["We have been preparing the invitation to tender since March.", "We've been preparing the invitation to tender since March."]],
+      pairs: [["to exceed the budget", "to go over the budget"], ["an issue", "a problem"], ["an option", "a possible solution"], ["considerably", "a lot"], ["to source", "to find"]],
+      drill: [
+        {t: "send", q: "Choose the correct request.", o: ["Could you send me the costs?", "Could you send to me the costs?", "Could you me send the costs?"], a: 0},
+        {t: "send", q: "I'll send ___ the delivery information now.", o: ["you", "to you"], a: 0},
+        {t: "indirect", q: "I don't know what other options ___.", o: ["do we have", "we have"], a: 1},
+        {t: "indirect", q: "Could you tell me how much ___?", o: ["the crane costs", "does the crane cost"], a: 0},
+        {t: "ppc", q: "We ___ about the budget for an hour, and we are not finished.", o: ["talk", "have been talking"], a: 1},
+        {t: "usedto", q: "Clients get used to ___ quick answers.", o: ["receive", "receiving"], a: 1}
+      ],
+      speak: {task: "One building in your project is over budget. Explain it aloud to the client: the problem, two options, the cost of each option in per cent, and ask for one document. 60 to 90 seconds.", check: ["I named the problem in one sentence.", "I gave two options with a figure.", "I asked for a document with 'Could you send me...?'.", "I spoke without reading."], stretch: "The client did not understand. Start again with 'Sorry if I wasn't being clear' and explain it in three shorter sentences."},
+      homework: "Cahier 1, activity C3, question 3: answer 'What is missing, and what are you going to do next?' aloud, with two options. 5 minutes."},
+    {id: 11, title: "From data to results: explain your steps", rec: "bn", showTable: true,
+      why: "The top of your pyramid in Cahier 1 is to explain your project from the data to the results. You now have the table words, the AI words and the change words. Today you put them in order: collect, clean, analyse, present.",
+      fr: "Quatre mots pour ordonner votre explication : First, Then, Moving on, Finally. to clean the data = nettoyer les données ; a chart = un graphique.",
+      phrases: [
+        ["First, I collect the data from the local authority.", "D'abord, je collecte les données auprès de la collectivité."],
+        ["Then I clean the data: I check the missing values and the units.", "Ensuite, je nettoie les données : je vérifie les valeurs manquantes et les unités."],
+        ["Moving on, I analyse the cost and the energy saving.", "Je passe ensuite à l'analyse du coût et de l'économie d'énergie."],
+        ["Finally, I present the results in a chart.", "Enfin, je présente les résultats dans un graphique."],
+        ["I've been cleaning this dataset since Monday.", "Je nettoie ce jeu de données depuis lundi."],
+        ["I've already collected the figures for three buildings.", "J'ai déjà collecté les chiffres de trois bâtiments."]
+      ],
+      listen: {task: "Second time with this recording. Play it all again. This time, listen to how the speaker moves from one item to the next.", q: [
+        ["Which words open the second news item?", "Moving on, ...", "paragraph 2, sentence 1"],
+        ["Which words open the last news item?", "And in our final news item ...", "paragraph 3, sentence 1"],
+        ["How many 40d devices did ONK sell over the quarter?", "21 million.", "paragraph 2, sentence 4"]
+      ]},
+      shadow: [["paragraph 2, sentence 1", "Moving on, the global digital powerhouse ONK today posted quarterly results which were above forecast."], ["paragraph 2, sentence 4", "They also announced that they had sold 21 million 40d devices over the quarter."]],
+      dictation: [["The nationwide trend of using cashless payment options is increasing."], ["First, I collect the data. Then I clean it."], ["I've been cleaning this dataset since Monday."]],
+      pairs: [["to collect", "data collection"], ["to clean", "data cleaning"], ["a chart", "a graph"], ["to present", "a presentation"], ["to check", "to verify"]],
+      drill: [
+        {t: "ppc", q: "I ___ this dataset since Monday.", o: ["clean", "have been cleaning", "am cleaning"], a: 1},
+        {t: "table", q: "When you delete the gymnasium from the table, you delete a ___.", o: ["record", "variable", "unit"], a: 0},
+        {t: "table", q: "When you add 'floor area' to the table, you add a ___.", o: ["record", "variable"], a: 1},
+        {t: "irreg", q: "I ___ (spend) two hours on the cleaning yesterday.", w: ["spent"]},
+        {t: "indirect", q: "Can you explain how ___ the missing values?", o: ["do you treat", "you treat"], a: 1},
+        {t: "hisher", q: "The trainer is a woman. ___ course starts at nine.", o: ["His", "Her"], a: 1}
+      ],
+      speak: {task: "Explain your project from the data to the results in 60 to 90 seconds: First..., Then..., Moving on..., Finally... Add one sentence with 'I've been...' and for or since.", check: ["I used the four linking words in order.", "I used collect, clean, analyse and present.", "I gave one figure with its unit.", "I spoke without reading."], stretch: "Add one AI sentence at the end: what a model could predict from your table."},
+      homework: "Cahier 1, activity C2: do your one-minute monologue again with First, Then, Moving on, Finally. Notes: words only, no sentences. 5 minutes."},
+    {id: 12, title: "Bootcamp, day one: present your project and answer questions", rec: "alc",
+      why: "Your data bootcamp starts in January 2027. In Cahier 1, Bonus E, you wrote your first-day presentation. Day 12 is the rehearsal: you say it aloud and you answer three questions, with everything from Days 1 to 11.",
+      fr: "La structure du Cahier 1 (E3) : votre travail en cours (I've been working on...), ce qui est terminé (I've already...), votre projet en une phrase (My project is...), ce que vous voulez apprendre (I want to learn... so I can...).",
+      phrases: [
+        ["I've been working on the renovation of public buildings for several years.", "Je travaille sur la rénovation de bâtiments publics depuis plusieurs années."],
+        ["I've already collected the costs for four buildings.", "J'ai déjà collecté les coûts de quatre bâtiments."],
+        ["My project is a dataset of renovation projects: cost and energy saving.", "Mon projet est un jeu de données de projets de rénovation : coût et économie d'énergie."],
+        ["I want to learn to train a model so I can predict the energy saving.", "Je veux apprendre à entraîner un modèle pour pouvoir prédire l'économie d'énergie."],
+        ["I'm ready to commit to the prep work and the team project.", "Je suis prêt à m'engager dans le travail préparatoire et le projet d'équipe."],
+        ["Could you tell me which datasets we will use?", "Pourriez-vous me dire quels jeux de données nous utiliserons ?"]
+      ],
+      listen: {task: "Third time with this recording. Play it all again. Today you take three sentences from it for your first day in class.", q: [
+        ["Write the long question Student 1 asks about the tests.", "Did he say anything about when he was going to hand them back?", "line 5"],
+        ["What does Student 1 say when he does not understand?", "I don't get it.", "line 25, first sentence"],
+        ["What does he say when he understands at last?", "Now it all makes sense.", "line 29"]
+      ]},
+      shadow: [["line 5, last sentence", "Did he say anything about when he was going to hand them back?"], ["line 9, last sentence", "What page are we meant to be on?"], ["line 29, sentence 2", "Now it all makes sense."]],
+      dictation: [["I've been working on this project for two years."], ["Each row is a record and each column is a variable."], ["Could you tell me which datasets we will use?"]],
+      pairs: [["a portfolio", "a collection of your best work"], ["to commit to", "to promise time and effort to"], ["a team project", "the project you build with classmates"], ["a trainer", "an instructor"], ["a classmate", "another student in your group"]],
+      drill: [
+        {t: "ppc", q: "I ___ English for six months, and I continue.", o: ["learn", "have been learning", "am learning"], a: 1},
+        {t: "table", q: "Each ___ is a variable and each ___ is a record.", o: ["column / row", "row / column"], a: 0},
+        {t: "indirect", q: "Could you tell me when ___?", o: ["does the team project start", "the team project starts"], a: 1},
+        {t: "send", q: "Choose the correct request.", o: ["Will you send me the prep work?", "Will you send to me the prep work?"], a: 0},
+        {t: "usedto", q: "I'm getting used to ___ my project in English.", o: ["explain", "explaining"], a: 1},
+        {t: "hisher", q: "You present a woman: 'This is Claire. ___ dataset is about schools.'", o: ["His", "Her"], a: 1},
+        {t: "eldest", q: "In a family: 'I have two sisters. I was born first, so I am the ___.'", o: ["eldest", "youngest", "most old"], a: 0},
+        {t: "irreg", q: "I've ___ (make) a first chart of the energy savings.", w: ["made"]}
+      ],
+      speak: {task: "Present your project as on the first day (Cahier 1, E3): 60 to 90 seconds, no reading. Then answer aloud: What have you been working on lately? Can you describe your table? What do you want to learn?", check: ["I said 'I've been working on...' with for or since.", "I said row = record and column = variable.", "I gave one figure with its unit.", "I asked the trainer one question in the right order."], stretch: "Do it again in 60 seconds exactly, with a timer, and finish with one question for the trainer."},
+      homework: "Cahier 1, activity E3: record your 60 to 90 second presentation on your phone and send the audio to Stephen. 8 minutes."}
+  ],
+  extra: {
+    ppc: [
+      {q: "I ___ here since 2020, and I still do.", o: ["work", "have been working"], a: 1},
+      {q: "We've been collecting energy data ___ several months.", o: ["for", "since"], a: 0},
+      {q: "Choose the correct words: ___ three years.", o: ["since", "for"], a: 1},
+      {q: "They have been ___ (renovate) the building for a year.", w: ["renovating"]}
+    ],
+    table: [
+      {q: "'Energy saving (%)' is the name of a ___.", o: ["column", "row"], a: 0},
+      {q: "'Library, 2001, 60 000, 42' is one ___.", o: ["record", "variable"], a: 0},
+      {q: "A field is the same as a ___.", o: ["column", "row"], a: 0}
+    ],
+    indirect: [
+      {q: "Can you explain what ___?", o: ["a percentage is", "is a percentage"], a: 0},
+      {q: "Do you know where ___?", o: ["the transcript is", "is the transcript"], a: 0},
+      {q: "I'd like to know how many rows ___.", o: ["there are", "are there"], a: 0}
+    ],
+    send: [
+      {q: "Choose the correct request.", o: ["Can you send me the link?", "Can you send to me the link?"], a: 0},
+      {q: "Will you ___?", o: ["send us the results", "send the results us"], a: 0},
+      {q: "Could you send ___ a confirmation?", o: ["me", "to me"], a: 0}
+    ],
+    usedto: [
+      {q: "I'm not used to ___ on the phone in English.", o: ["speak", "speaking"], a: 1},
+      {q: "We got used to ___ the data every week.", o: ["update", "updating"], a: 1},
+      {q: "You'll get used to ___ questions in class.", o: ["ask", "asking"], a: 1}
+    ],
+    hisher: [
+      {q: "Selina is back from London. ___ dream job was not a dream.", o: ["His", "Her"], a: 1},
+      {q: "Patrick talks about ___ wife, Marigold.", o: ["his", "her"], a: 0},
+      {q: "Ayako is planning a surprise for ___ boss.", o: ["his", "her"], a: 1}
+    ],
+    eldest: [
+      {q: "In a family, the first-born child is the ___.", o: ["eldest", "youngest"], a: 0},
+      {q: "In a family, the last-born child is the ___.", o: ["eldest", "youngest"], a: 1},
+      {q: "For buildings we say the ___ building.", o: ["oldest", "eldest"], a: 0}
+    ],
+    irreg: [
+      {q: "Last year they ___ (build) a new library.", w: ["built"]},
+      {q: "The local authority has ___ (take) the decision.", w: ["taken"]},
+      {q: "I ___ (find) the error this morning.", w: ["found"]},
+      {q: "We ___ (make) a chart yesterday.", w: ["made"]}
+    ]
+  },
+  adapt: {
+    hardRepeat: 3,
+    errorRepeat: 5,
+    easyStretch: 5,
+    rules: [
+      "Repeat: if you rate 3 or more sections 'hard', or if you make 5 or more errors in Sections 5 and 6, your next day is the same day again.",
+      "Add a drill: if you make an error in 'My mistakes', you move up, and the next day adds two extra questions on that mistake (two mistakes at most).",
+      "Move up: with no error you go to the next day. With 5 or more sections 'easy' and 0 or 1 error, the speaking task opens in its harder version."
+    ],
+    frRules: "Trois règles : 1) trop difficile ou trop d'erreurs, vous refaites le même jour ; 2) une erreur dans « My mistakes », le jour suivant ajoute deux questions sur ce point ; 3) sinon, vous passez au jour suivant, avec une tâche orale plus difficile si tout était facile."
+  }
+};
+/* ===================== END OF THE DATA BLOCK ===================== */
+
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var main = $("#main");
+  var view = "today";
+  var openDay = null;
+  var forceOpen = false;
+  var storageOk = true;
+  var curDay = null;
+  var curW = null;
+  var saveTimer = null;
+  var resetArmed = false;
+  var ttsOk = ("speechSynthesis" in window) && (typeof window.SpeechSynthesisUtterance !== "undefined");
+  var voices = [];
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return {"&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"}[c];
+    });
+  }
+  function z(n) { return String(n).padStart(2, "0"); }
+  function iso(d) { return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()); }
+  function nice(d) { return d.toLocaleDateString("en-GB", {weekday: "long", day: "numeric", month: "long", year: "numeric"}); }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function sumObj(o) { var n = 0; for (var k in o) { if (Object.prototype.hasOwnProperty.call(o, k)) { n += o[k]; } } return n; }
+
+  function fresh() { return {v: 2, slow: true, next: {day: DATA.days[0].id, extra: [], stretch: false}, log: [], work: {}}; }
+  function load() {
+    try {
+      var raw = window.localStorage.getItem(DATA.storageKey);
+      if (raw) {
+        var s = JSON.parse(raw);
+        if (s && s.next && Array.isArray(s.log)) {
+          s.work = s.work || {};
+          s.next.extra = s.next.extra || [];
+          if (typeof s.slow !== "boolean") { s.slow = true; }
+          if (!getDay(s.next.day)) { s.next.day = DATA.days[0].id; }
+          return s;
+        }
+      }
+    } catch (e) { storageOk = false; }
+    return null;
+  }
+  function getDay(id) {
+    for (var i = 0; i < DATA.days.length; i++) { if (DATA.days[i].id === Number(id)) { return DATA.days[i]; } }
+    return null;
+  }
+  var S = load() || fresh();
+  function save() {
+    try { window.localStorage.setItem(DATA.storageKey, JSON.stringify(S)); storageOk = true; }
+    catch (e) { storageOk = false; }
+  }
+  function saveSoon() { window.clearTimeout(saveTimer); saveTimer = window.setTimeout(save, 300); }
+  function work(id) {
+    if (!S.work[id]) { S.work[id] = {inp: {}, rate: {}, chk: {}}; }
+    var w = S.work[id];
+    w.inp = w.inp || {}; w.rate = w.rate || {}; w.chk = w.chk || {};
+    return w;
+  }
+
+  function expand(s) {
+    return s.replace(/\bi'm\b/g, "i am").replace(/\b(\w+)'ve\b/g, "$1 have").replace(/\b(\w+)'ll\b/g, "$1 will")
+      .replace(/\b(\w+)n't\b/g, "$1 not").replace(/\b(it|that|there|he|she|what)'s\b/g, "$1 is").replace(/\b(\w+)'re\b/g, "$1 are");
+  }
+  function norm(s) {
+    var t = String(s == null ? "" : s).toLowerCase().replace(/[‘’ʼ`]/g, "'");
+    t = t.replace(/%/g, " per cent").replace(/percent/g, "per cent");
+    t = expand(t);
+    t = t.replace(/[.,!?;:"()]/g, " ").replace(/-/g, " ").replace(/\s+/g, " ").trim();
+    return t;
+  }
+
+  /* ---------- synthetic voice (phrases and dictation only) ---------- */
+  function loadVoices() { try { voices = window.speechSynthesis.getVoices() || []; } catch (e) { voices = []; } }
+  if (ttsOk) {
+    loadVoices();
+    try { window.speechSynthesis.onvoiceschanged = loadVoices; } catch (e) { /* no event on this browser */ }
+  }
+  function speak(text) {
+    if (!ttsOk) { return false; }
+    try {
+      window.speechSynthesis.cancel();
+      var u = new window.SpeechSynthesisUtterance(text);
+      u.lang = DATA.voice.lang;
+      var v = null, i;
+      for (i = 0; i < voices.length; i++) { if (voices[i].lang === DATA.voice.lang) { v = voices[i]; break; } }
+      if (!v) { for (i = 0; i < voices.length; i++) { if (voices[i].lang && voices[i].lang.indexOf("en") === 0) { v = voices[i]; break; } } }
+      if (v) { u.voice = v; }
+      u.rate = S.slow ? DATA.voice.slow : DATA.voice.normal;
+      window.speechSynthesis.speak(u);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  /* ---------- progress numbers ---------- */
+  function daysDone() { var set = {}; S.log.forEach(function (l) { set[l.day] = 1; }); return Object.keys(set).length; }
+  function streak() {
+    var set = {}; S.log.forEach(function (l) { set[l.date] = 1; });
+    var d = new Date();
+    if (!set[iso(d)]) { d.setDate(d.getDate() - 1); if (!set[iso(d)]) { return 0; } }
+    var n = 0;
+    while (set[iso(d)]) { n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+  function mistakeStatus(tag) {
+    var hist = [];
+    S.log.forEach(function (l) { if (l.seen && l.seen[tag]) { hist.push((l.errors && l.errors[tag]) || 0); } });
+    if (!hist.length) { return {state: "new", text: "not practised yet"}; }
+    var last = hist[hist.length - 1];
+    if (hist.length >= 2 && last === 0 && hist[hist.length - 2] === 0) { return {state: "fixed", text: "fixed: no error, two times in a row"}; }
+    if (last === 0) { return {state: "open", text: "no error last time: one more clean day to fix it"}; }
+    return {state: "open", text: last + (last === 1 ? " error" : " errors") + " last time"};
+  }
+  function fixedCount() { var n = 0; Object.keys(DATA.mistakes).forEach(function (t) { if (mistakeStatus(t).state === "fixed") { n++; } }); return n; }
+  function lastLogFor(id) { for (var i = S.log.length - 1; i >= 0; i--) { if (S.log[i].day === id) { return S.log[i]; } } return null; }
+  function weakestDay() {
+    var best = DATA.days[0].id, max = -1;
+    DATA.days.forEach(function (d) { var l = lastLogFor(d.id); var t = l ? l.total : 0; if (t > max) { max = t; best = d.id; } });
+    return best;
+  }
+
+  /* ---------- building one day ---------- */
+  function drillItems(day, W) {
+    var planned = S.next.day === day.id;
+    var key = S.log.length + ":" + (planned ? 1 : 0);
+    if (W.extraKey !== key && !W.chk.drill) {
+      W.extraKey = key; W.extra = [];
+      if (planned) {
+        (S.next.extra || []).forEach(function (tag) {
+          var pool = DATA.extra[tag] || [];
+          var st = pool.length ? S.log.length % pool.length : 0;
+          for (var i = 0; i < Math.min(2, pool.length); i++) { W.extra.push([tag, (st + i) % pool.length]); }
+        });
+      }
+    }
+    var items = day.drill.slice();
+    (W.extra || []).forEach(function (p) {
+      var it = (DATA.extra[p[0]] || [])[p[1]];
+      if (it) { items.push({t: p[0], x: true, q: it.q, o: it.o, a: it.a, w: it.w, n: it.n}); }
+    });
+    return items;
+  }
+  function tick(k, label, W) {
+    return "<label class=\"tick\"><input type=\"checkbox\" data-k=\"" + k + "\"" + (W.inp[k] ? " checked" : "") + "> <span>" + esc(label) + "</span></label>";
+  }
+  function tableHTML() {
+    var t = DATA.table;
+    var h = "<div class=\"tscroll\"><table class=\"data\"><caption>" + esc(t.caption) + "</caption><thead><tr>";
+    t.head.forEach(function (c) { h += "<th scope=\"col\">" + esc(c) + "</th>"; });
+    h += "</tr></thead><tbody>";
+    t.rows.forEach(function (r) { h += "<tr>"; r.forEach(function (c, i) { h += (i === 0 ? "<th scope=\"row\">" + esc(c) + "</th>" : "<td>" + esc(c) + "</td>"); }); h += "</tr>"; });
+    return h + "</tbody></table></div>";
+  }
+  function recLink(rec, cls) {
+    if (rec.url) { return "<a class=\"btn " + (cls || "") + "\" href=\"" + esc(rec.url) + "\" target=\"_blank\" rel=\"noopener noreferrer\">Open the recording (new tab)</a>"; }
+    return "<a class=\"btn " + (cls || "") + "\" href=\"" + esc(DATA.cahierUrl) + "\" target=\"_blank\" rel=\"noopener noreferrer\">" + esc(rec.viaLabel) + "</a>";
+  }
+  function recCard(rec) {
+    return "<div class=\"rec\"><p class=\"rec-t\"><strong>" + esc(rec.title) + "</strong></p><p class=\"meta\">" + esc(rec.src) + " · " + esc(rec.level) + " · real human voices</p>" + recLink(rec) + "<p class=\"meta\">" + esc(rec.note) + "</p></div>";
+  }
+  function rating(n, W) {
+    var v = W.rate["s" + n] || "";
+    var h = "<div class=\"rate\" role=\"group\" aria-label=\"How was section " + n + "?\"><span class=\"rate-l\">How was it?</span>";
+    ["easy", "right", "hard"].forEach(function (r) {
+      h += "<button type=\"button\" class=\"rbtn" + (v === r ? " on" : "") + "\" data-act=\"rate\" data-sec=\"" + n + "\" data-val=\"" + r + "\" aria-pressed=\"" + (v === r) + "\">" + cap(r) + "</button>";
+    });
+    return h + "</div>";
+  }
+  function section(n, day, W, body, extraFr) {
+    var sc = DATA.sections[n - 1];
+    var mins = (day.times || DATA.times)[n - 1];
+    var badge = "";
+    if (sc.badge === "syn") { badge = "<p class=\"badge syn\">Synthetic voice (computer). Not a human recording.</p>"; }
+    if (sc.badge === "human") { badge = "<p class=\"badge human\">Human recording only. No synthetic voice here.</p>"; }
+    return "<section class=\"card sec\" id=\"sec" + n + "\" aria-labelledby=\"sec" + n + "h\">" +
+      "<div class=\"sec-head\"><span class=\"num\" aria-hidden=\"true\">" + n + "</span><div><h3 id=\"sec" + n + "h\">" + esc(sc.t) + "</h3>" +
+      "<p class=\"meta\">Section " + n + " · " + esc(sc.a) + " · " + mins + " min</p></div></div>" + badge + body +
+      "<button type=\"button\" class=\"frbtn\" data-act=\"fr\" aria-expanded=\"false\">Aide en français</button>" +
+      "<div class=\"fr\" lang=\"fr\"><p>" + esc(sc.fr) + "</p>" + (extraFr ? "<p>" + esc(extraFr) + "</p>" : "") + "</div>" +
+      rating(n, W) + "</section>";
+  }
+  function renderDay(day) {
+    var W = work(day.id);
+    curDay = day; curW = W;
+    var rec = DATA.recordings[day.rec];
+    var times = day.times || DATA.times;
+    var total = times.reduce(function (a, b) { return a + b; }, 0);
+    var planned = S.next.day === day.id;
+    var h = "<article class=\"day\">";
+    h += "<div class=\"card\"><p class=\"kicker\">Day " + day.id + " of " + DATA.days.length + " · about " + total + " minutes · 7 sections</p><h2>" + esc(day.title) + "</h2>" +
+      "<p class=\"why\"><strong>Why this day:</strong> " + esc(day.why) + "</p>" +
+      "<div class=\"row noprint\"><button type=\"button\" class=\"btn alt sm\" data-act=\"speed\" aria-pressed=\"" + (!S.slow) + "\">Synthetic voice speed: " + (S.slow ? "slow" : "normal") + "</button></div>" +
+      (ttsOk ? "" : "<p class=\"banner\">This browser has no synthetic voice. In Sections 1 and 4, read the sentences aloud yourself.</p>") + "</div>";
+
+    /* 1 phrases */
+    var b = "<p class=\"inst\">Press Listen. Say each phrase aloud, two times. Then change the time, the date or the project to your real one.</p><ol class=\"phr\">";
+    day.phrases.forEach(function (p, i) {
+      b += "<li><div class=\"phr-row\"><span class=\"en\">" + esc(p[0]) + "</span><button type=\"button\" class=\"btn alt sm\" data-act=\"speak\" data-i=\"" + i + "\" aria-label=\"Listen to phrase " + (i + 1) + ", synthetic voice\">Listen</button></div><p class=\"fr\" lang=\"fr\">" + esc(p[1]) + "</p></li>";
+    });
+    b += "</ol>";
+    if (day.showTable) { b += tableHTML(); }
+    b += tick("s1c", "I said the six phrases aloud, two times.", W);
+    h += section(1, day, W, b, day.fr ? "La règle du jour : " + day.fr : "");
+
+    /* 2 listening */
+    b = recCard(rec) + "<p class=\"inst\">" + esc(day.listen.task) + " Then answer in English.</p><ol class=\"qs\">";
+    day.listen.q.forEach(function (q, i) {
+      b += "<li><label for=\"s2q" + i + "\">" + esc(q[0]) + "</label><input id=\"s2q" + i + "\" class=\"txt\" type=\"text\" data-k=\"s2q" + i + "\" value=\"" + esc(W.inp["s2q" + i] || "") + "\" autocomplete=\"off\"></li>";
+    });
+    b += "</ol><details class=\"ans\"><summary>Show the answers</summary><ol>";
+    day.listen.q.forEach(function (q) { b += "<li><span class=\"ref\">" + esc(q[2]) + "</span>" + esc(q[1]) + "</li>"; });
+    b += "</ol></details>";
+    h += section(2, day, W, b, "");
+
+    /* 3 shadowing */
+    b = "<p class=\"inst\">Play the recording again. Stop after each line below, go back, and speak at the same time as the speaker. Two times for each line. Copy the rhythm.</p><p>" + recLink(rec, "alt sm") + "</p><ol class=\"shadow\">";
+    day.shadow.forEach(function (s, i) {
+      b += "<li><span class=\"ref\">" + esc(s[0]) + "</span><span class=\"en\">" + esc(s[1]) + "</span>" + tick("s3c" + i, "Done, two times, with the speaker.", W) + "</li>";
+    });
+    b += "</ol>";
+    h += section(3, day, W, b, "");
+
+    /* 4 dictation */
+    b = "<p class=\"inst\">Press Play, listen, and write the sentence. You can play it again. Then check.</p><ol class=\"dict\">";
+    day.dictation.forEach(function (d, i) {
+      b += "<li><label for=\"s4d" + i + "\">Sentence " + (i + 1) + "</label><div class=\"row\"><button type=\"button\" class=\"btn alt sm\" data-act=\"dict\" data-i=\"" + i + "\" aria-label=\"Play sentence " + (i + 1) + ", synthetic voice\">Play</button>" +
+        (ttsOk ? "" : "<button type=\"button\" class=\"btn alt sm\" data-act=\"peek\" data-i=\"" + i + "\">No sound: show it for 4 seconds</button>") + "</div>" +
+        "<p class=\"peek\" id=\"peek" + i + "\" aria-live=\"polite\"></p>" +
+        "<input id=\"s4d" + i + "\" class=\"txt\" type=\"text\" data-k=\"s4d" + i + "\" value=\"" + esc(W.inp["s4d" + i] || "") + "\" autocomplete=\"off\" autocapitalize=\"sentences\" spellcheck=\"false\">" +
+        "<p class=\"fb\" id=\"fb-dict-" + i + "\" aria-live=\"polite\"></p></li>";
+    });
+    b += "</ol><button type=\"button\" class=\"btn\" data-act=\"check\" data-kind=\"dict\">Check my 3 sentences</button><p class=\"sum\" id=\"sum-dict\" aria-live=\"polite\"></p>";
+    h += section(4, day, W, b, "");
+
+    /* 5 pairs */
+    var rights = day.pairs.map(function (p) { return p[1]; }).sort();
+    b = "<p class=\"inst\">" + esc(day.pairsNote || "Choose the partner of each word: a synonym or a word of the same family. Then check.") + "</p><ol class=\"pairs\">";
+    day.pairs.forEach(function (p, i) {
+      var v = W.inp["s5p" + i] || "";
+      b += "<li><label class=\"pair-l\" for=\"s5p" + i + "\">" + esc(p[0]) + "</label><select id=\"s5p" + i + "\" data-k=\"s5p" + i + "\"><option value=\"\">Choose</option>";
+      rights.forEach(function (r) { b += "<option value=\"" + esc(r) + "\"" + (v === r ? " selected" : "") + ">" + esc(r) + "</option>"; });
+      b += "</select><p class=\"fb\" id=\"fb-pairs-" + i + "\" aria-live=\"polite\"></p></li>";
+    });
+    b += "</ol><button type=\"button\" class=\"btn\" data-act=\"check\" data-kind=\"pairs\">Check my 5 pairs</button><p class=\"sum\" id=\"sum-pairs\" aria-live=\"polite\"></p>";
+    h += section(5, day, W, b, "");
+
+    /* 6 my mistakes */
+    var items = drillItems(day, W);
+    b = "<p class=\"inst\">These questions come from the mistakes recorded in your lessons. Answer all of them, then check.</p><ol class=\"items\">";
+    items.forEach(function (it, i) {
+      var k = "s6i" + i, v = W.inp[k];
+      b += "<li><p class=\"q\">" + (it.x ? "<span class=\"tag extra\">Extra drill</span>" : "") + "<span class=\"tag\">" + esc(DATA.mistakes[it.t].label) + "</span><br>" + esc(it.q) + "</p>";
+      if (it.o) {
+        b += "<div class=\"opts\" role=\"radiogroup\" aria-label=\"Question " + (i + 1) + "\">";
+        it.o.forEach(function (o, j) {
+          b += "<label class=\"opt\"><input type=\"radio\" name=\"" + k + "\" data-k=\"" + k + "\" value=\"" + j + "\"" + (String(v) === String(j) ? " checked" : "") + "> <span>" + esc(o) + "</span></label>";
+        });
+        b += "</div>";
+      } else {
+        b += "<input class=\"txt\" type=\"text\" data-k=\"" + k + "\" value=\"" + esc(v || "") + "\" aria-label=\"Your answer for question " + (i + 1) + "\" autocomplete=\"off\" autocapitalize=\"off\" spellcheck=\"false\">";
+      }
+      b += "<p class=\"fb\" id=\"fb-drill-" + i + "\" aria-live=\"polite\"></p></li>";
+    });
+    b += "</ol><button type=\"button\" class=\"btn\" data-act=\"check\" data-kind=\"drill\">Check my answers</button><p class=\"sum\" id=\"sum-drill\" aria-live=\"polite\"></p>";
+    h += section(6, day, W, b, day.fr ? "La règle du jour : " + day.fr : "");
+
+    /* 7 speaking */
+    var stretchOn = planned && S.next.stretch;
+    b = "<p class=\"inst\">" + esc(day.speak.task) + "</p>";
+    b += "<details class=\"more\"" + (stretchOn ? " open" : "") + "><summary>" + (stretchOn ? "Your harder version today (your last day was easy)" : "Too easy? The harder version") + "</summary><p>" + esc(day.speak.stretch) + "</p></details>";
+    b += "<p><strong>Self-check.</strong> Tick what is true.</p>";
+    day.speak.check.forEach(function (c, i) { b += tick("s7c" + i, c, W); });
+    b += "<label for=\"s7n\" style=\"display:block;margin-top:.7em\">Notes (optional): key words only, no full sentences.</label><textarea id=\"s7n\" data-k=\"s7n\">" + esc(W.inp.s7n || "") + "</textarea>";
+    h += section(7, day, W, b, "");
+
+    /* finish */
+    h += "<section class=\"card finish\" aria-labelledby=\"finh\"><h3 id=\"finh\">End of Day " + day.id + "</h3>" +
+      "<p class=\"hw\"><strong>Homework before the next lesson:</strong> " + esc(day.homework) + "</p>" +
+      "<div class=\"row\"><button type=\"button\" class=\"btn go\" data-act=\"finish\">Finish Day " + day.id + "</button>" +
+      "<button type=\"button\" class=\"btn alt\" data-act=\"email\">Copy my answers and open an email to Stephen</button>" +
+      "<button type=\"button\" class=\"btn alt\" data-act=\"download\">Download all my progress (.txt)</button>" +
+      "<button type=\"button\" class=\"btn alt\" data-act=\"print\">Print this day</button></div>" +
+      "<p class=\"status\" id=\"status\" role=\"status\"></p>" +
+      "<p class=\"meta\">Nothing is sent automatically. You press Send in your own email.</p>" +
+      "<details class=\"more\" id=\"textbox\" hidden><summary>The text of your answers</summary><textarea id=\"textarea\" readonly aria-label=\"The text of your answers\"></textarea></details></section>";
+    return h + "</article>";
+  }
+
+  /* ---------- checking ---------- */
+  function setFb(id, ok, html) { var el = document.getElementById(id); if (el) { el.className = "fb " + (ok ? "ok" : "bad"); el.innerHTML = html; } }
+  function paint(kind) {
+    if (!curDay || !curW) { return; }
+    var c = curW.chk[kind];
+    if (!c || !c.detail) { return; }
+    var good = c.detail.filter(function (x) { return x; }).length;
+    var sum = document.getElementById("sum-" + kind);
+    if (kind === "dict") {
+      curDay.dictation.forEach(function (d, i) { setFb("fb-dict-" + i, c.detail[i], c.detail[i] ? "Correct." : "Not yet. The sentence: <strong>" + esc(d[0]) + "</strong>"); });
+    } else if (kind === "pairs") {
+      curDay.pairs.forEach(function (p, i) { setFb("fb-pairs-" + i, c.detail[i], c.detail[i] ? "Correct." : "Not yet. The partner: <strong>" + esc(p[1]) + "</strong>"); });
+    } else {
+      drillItems(curDay, curW).forEach(function (it, i) {
+        var ans = it.o ? it.o[it.a] : it.w[0];
+        setFb("fb-drill-" + i, c.detail[i], (c.detail[i] ? "Correct." : "Not yet. The answer: <strong>" + esc(ans) + "</strong>") + (it.n ? " " + esc(it.n) : ""));
+      });
+    }
+    if (sum) { sum.textContent = good + " of " + c.detail.length + " correct. Only your first check counts for tomorrow's plan."; }
+  }
+  function check(kind) {
+    var W = curW, day = curDay, detail = [];
+    if (kind === "dict") {
+      day.dictation.forEach(function (d, i) { var v = W.inp["s4d" + i] || ""; detail.push(d.some(function (x) { return norm(x) === norm(v); })); });
+      if (!W.chk.dict) { W.chk.dict = {err: detail.filter(function (x) { return !x; }).length}; }
+      W.chk.dict.detail = detail;
+    } else if (kind === "pairs") {
+      day.pairs.forEach(function (p, i) { detail.push((W.inp["s5p" + i] || "") === p[1]); });
+      if (!W.chk.pairs) { W.chk.pairs = {err: detail.filter(function (x) { return !x; }).length}; }
+      W.chk.pairs.detail = detail;
+    } else {
+      var errors = {}, seen = {};
+      drillItems(day, W).forEach(function (it, i) {
+        var v = W.inp["s6i" + i], ok;
+        if (it.o) { ok = v != null && String(v) === String(it.a); }
+        else { ok = v != null && it.w.some(function (x) { return norm(x) === norm(v); }); }
+        detail.push(ok);
+        seen[it.t] = (seen[it.t] || 0) + 1;
+        if (!ok) { errors[it.t] = (errors[it.t] || 0) + 1; }
+      });
+      if (!W.chk.drill) { W.chk.drill = {errors: errors, seen: seen}; }
+      W.chk.drill.detail = detail;
+    }
+    save();
+    paint(kind);
+  }
+
+  /* ---------- text for email and download ---------- */
+  function dayText(day, W) {
+    var L = [], rec = DATA.recordings[day.rec], i;
+    L.push(DATA.student.name + " · Daily practice · Day " + day.id + ": " + day.title);
+    L.push("Date: " + nice(new Date()));
+    var r = [];
+    for (i = 1; i <= 7; i++) { r.push(i + " " + (W.rate["s" + i] || "not rated")); }
+    L.push("Self-rating by section: " + r.join(", "));
+    L.push("");
+    L.push("Section 1 · Phrases said aloud: " + (W.inp.s1c ? "yes" : "not ticked"));
+    L.push("");
+    L.push("Section 2 · Listening · " + rec.title);
+    day.listen.q.forEach(function (q, j) { L.push("Q" + (j + 1) + ": " + q[0]); L.push("   " + (W.inp["s2q" + j] || "(no answer)")); });
+    L.push("");
+    var sh = 0; day.shadow.forEach(function (s, j) { if (W.inp["s3c" + j]) { sh++; } });
+    L.push("Section 3 · Shadowing: " + sh + " of " + day.shadow.length + " lines done");
+    L.push("");
+    L.push("Section 4 · Dictation" + (W.chk.dict ? " · first check: " + (day.dictation.length - W.chk.dict.err) + " of " + day.dictation.length : " · not checked"));
+    day.dictation.forEach(function (d, j) {
+      var v = W.inp["s4d" + j] || "(empty)", det = W.chk.dict && W.chk.dict.detail;
+      L.push((j + 1) + ". " + v + (det ? (det[j] ? "  [correct]" : "  [expected: " + d[0] + "]") : ""));
+    });
+    L.push("");
+    L.push("Section 5 · Word pairs" + (W.chk.pairs ? " · first check: " + (day.pairs.length - W.chk.pairs.err) + " of " + day.pairs.length : " · not checked"));
+    day.pairs.forEach(function (p, j) {
+      var v = W.inp["s5p" + j] || "(empty)", det = W.chk.pairs && W.chk.pairs.detail;
+      L.push("- " + p[0] + " = " + v + (det ? (det[j] ? "  [correct]" : "  [expected: " + p[1] + "]") : ""));
+    });
+    L.push("");
+    var items = drillItems(day, W);
+    L.push("Section 6 · My mistakes" + (W.chk.drill ? " · first check: " + sumObj(W.chk.drill.errors) + " error(s)" : " · not checked"));
+    items.forEach(function (it, j) {
+      var v = W.inp["s6i" + j], shown = it.o ? (v != null && it.o[Number(v)] != null ? it.o[Number(v)] : "(empty)") : (v || "(empty)");
+      var det = W.chk.drill && W.chk.drill.detail, ans = it.o ? it.o[it.a] : it.w[0];
+      L.push("- [" + DATA.mistakes[it.t].label + "] " + it.q + " > " + shown + (det ? (det[j] ? "  [correct]" : "  [expected: " + ans + "]") : ""));
+    });
+    L.push("");
+    var sc = 0; day.speak.check.forEach(function (c, j) { if (W.inp["s7c" + j]) { sc++; } });
+    L.push("Section 7 · Speaking · self-check: " + sc + " of " + day.speak.check.length + " ticked");
+    if (W.inp.s7n) { L.push("Notes: " + W.inp.s7n); }
+    return L.join("\n");
+  }
+  function allText() {
+    var L = [];
+    L.push(DATA.student.name + " · Daily practice · all progress");
+    L.push("Saved on: " + nice(new Date()) + " · page version " + DATA.version.number + " (" + DATA.version.date + ")");
+    L.push("Days done: " + daysDone() + " of " + DATA.days.length + " · streak: " + streak() + " day(s) · mistakes fixed: " + fixedCount() + " of " + Object.keys(DATA.mistakes).length);
+    L.push("Next planned day: Day " + S.next.day + (S.next.extra.length ? " · extra drill: " + S.next.extra.map(function (t) { return DATA.mistakes[t].label; }).join("; ") : ""));
+    L.push("");
+    L.push("Mistakes:");
+    Object.keys(DATA.mistakes).forEach(function (t) { L.push("- " + DATA.mistakes[t].label + ": " + mistakeStatus(t).text); });
+    S.log.forEach(function (l, i) {
+      L.push(""); L.push("==================== Session " + (i + 1) + " · " + l.date + " ====================");
+      L.push(l.text || ("Day " + l.day));
+      L.push("Result: " + l.total + " error(s) in Sections 5 and 6 · decision: " + l.decision);
+    });
+    Object.keys(S.work).forEach(function (id) {
+      var d = getDay(id), w = S.work[id];
+      if (d && w && w.inp && Object.keys(w.inp).length) {
+        L.push(""); L.push("==================== In progress, not finished ====================");
+        L.push(dayText(d, work(d.id)));
+      }
+    });
+    return L.join("\n");
+  }
+  function fallbackCopy(t) {
+    var ta = document.createElement("textarea");
+    ta.value = t; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.top = "0"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(t) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(t).then(function () { return true; }).catch(function () { return fallbackCopy(t); });
+    }
+    return Promise.resolve(fallbackCopy(t));
+  }
+  function setStatus(msg) { var el = document.getElementById("status"); if (el) { el.textContent = msg; } }
+  function showText(t) {
+    var box = document.getElementById("textbox"), ta = document.getElementById("textarea");
+    if (box && ta) { box.hidden = false; ta.value = t; }
+  }
+  function emailText(text, dayId) {
+    showText(text);
+    copyText(text).then(function (ok) {
+      var subject = DATA.student.name + " · Daily practice · Day " + dayId + " · " + iso(new Date());
+      var body = text;
+      if (body.length > 1400) { body = body.slice(0, 1400) + "\n[...] The full text is copied: paste it here."; }
+      var a = document.createElement("a");
+      a.href = "mailto:" + DATA.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setStatus(ok ? "Copied. Your email opens now: you press Send yourself. If the email is empty, paste the text." : "Your email opens now. The copy did not work: copy the text below, or use Download.");
+    });
+  }
+  function download() {
+    var text = allText();
+    try {
+      var blob = new Blob([text], {type: "text/plain;charset=utf-8"});
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url; a.download = "jerome-huet-daily-practice-" + iso(new Date()) + ".txt";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      window.setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+      setStatus("The file is in your downloads.");
+    } catch (e) { showText(text); setStatus("The download did not work here: copy the text below."); }
+  }
+
+  /* ---------- finishing a day: the adaptation rule ---------- */
+  function finishDay() {
+    var day = curDay, W = curW;
+    var missing = [];
+    if (!W.chk.dict) { missing.push("4"); }
+    if (!W.chk.pairs) { missing.push("5"); }
+    if (!W.chk.drill) { missing.push("6"); }
+    if (missing.length) {
+      setStatus("Before you finish: press Check in Section " + missing.join(", ") + ".");
+      var t = document.getElementById("sec" + missing[0]);
+      if (t && t.scrollIntoView) { t.scrollIntoView(); }
+      return;
+    }
+    var ratings = {}, hard = 0, easy = 0, i;
+    for (i = 1; i <= 7; i++) {
+      ratings["s" + i] = W.rate["s" + i] || "right";
+      if (ratings["s" + i] === "hard") { hard++; }
+      if (ratings["s" + i] === "easy") { easy++; }
+    }
+    var errors = W.chk.drill.errors || {}, seen = W.chk.drill.seen || {};
+    var total = sumObj(errors) + W.chk.pairs.err;
+    var extra = Object.keys(errors).filter(function (t) { return errors[t] > 0; }).sort(function (a, b) { return errors[b] - errors[a]; }).slice(0, 2);
+    var repeat = hard >= DATA.adapt.hardRepeat || total >= DATA.adapt.errorRepeat;
+    var idx = DATA.days.indexOf(day), nextId, decision, cycled = false;
+    if (repeat) { nextId = day.id; decision = "repeat"; }
+    else {
+      if (idx + 1 < DATA.days.length) { nextId = DATA.days[idx + 1].id; }
+      else { cycled = true; }
+      decision = extra.length ? "drill" : "up";
+    }
+    var stretch = !repeat && easy >= DATA.adapt.easyStretch && total <= 1;
+    var entry = {day: day.id, date: iso(new Date()), ratings: ratings, errors: errors, seen: seen, pairsErr: W.chk.pairs.err, dictErr: W.chk.dict.err, total: total, hard: hard, easy: easy, decision: decision, cycled: cycled, text: dayText(day, W)};
+    S.log.push(entry);
+    if (cycled) { nextId = weakestDay(); }
+    S.next = {day: nextId, extra: extra, stretch: stretch};
+    delete S.work[day.id];
+    save();
+    openDay = null; forceOpen = false; view = "today";
+    render();
+    window.scrollTo(0, 0);
+    main.focus();
+  }
+  function decisionText(l) {
+    var nd = getDay(S.next.day), t;
+    if (l.decision === "repeat") {
+      t = "Next time you do Day " + l.day + " again. Reason: " + l.hard + " section(s) rated hard and " + l.total + " error(s) in Sections 5 and 6. This is the plan, not a problem.";
+    } else if (l.cycled) {
+      t = "You finished all " + DATA.days.length + " days. Until Stephen adds new days, the page gives you your weakest day again: Day " + nd.id + ".";
+    } else {
+      t = "You move up to Day " + nd.id + ".";
+    }
+    if (l.decision !== "repeat" && S.next.extra.length) { t += " It adds an extra drill on: " + S.next.extra.map(function (x) { return DATA.mistakes[x].label; }).join("; ") + "."; }
+    if (S.next.extra.length && l.decision === "repeat") { t += " It adds an extra drill on: " + S.next.extra.map(function (x) { return DATA.mistakes[x].label; }).join("; ") + "."; }
+    if (S.next.stretch) { t += " Your last day was easy: the speaking task opens in its harder version."; }
+    return t;
+  }
+
+  /* ---------- views ---------- */
+  function strip() {
+    var h = "<ul class=\"strip\" aria-label=\"The 12 days\">";
+    DATA.days.forEach(function (d) {
+      var done = !!lastLogFor(d.id), plan = S.next.day === d.id;
+      h += "<li><button type=\"button\" class=\"chip" + (done ? " done" : "") + (plan ? " plan" : "") + "\" data-act=\"open-day\" data-day=\"" + d.id + "\" aria-label=\"Day " + d.id + (done ? ", done" : "") + (plan ? ", your next day" : "") + "\">" + d.id + "</button></li>";
+    });
+    return h + "</ul>";
+  }
+  function todayHTML() {
+    var today = iso(new Date());
+    var doneToday = S.log.filter(function (l) { return l.date === today; });
+    var planned = S.next.day;
+    var h = "<div class=\"datebar\"><p class=\"date\">" + esc(nice(new Date())) + "</p>" + strip() + "</div>";
+    if (!storageOk) { h += "<p class=\"banner\">This browser does not save your answers. Use Download or the email button before you close the page.</p>"; }
+    if (openDay == null && doneToday.length && !forceOpen) {
+      var l = doneToday[doneToday.length - 1], fd = getDay(l.day), nd = getDay(planned);
+      curDay = null; curW = null;
+      h += "<section class=\"card finish\" aria-labelledby=\"doneh\"><p class=\"kicker\">Today is done</p><h2 id=\"doneh\">Day " + l.day + " is finished. Well done.</h2>" +
+        "<p>" + esc(decisionText(l)) + "</p>" +
+        (fd ? "<p class=\"hw\"><strong>Homework before the next lesson:</strong> " + esc(fd.homework) + "</p>" : "") +
+        "<div class=\"row\"><button type=\"button\" class=\"btn go\" data-act=\"email-last\">Copy my answers and open an email to Stephen</button>" +
+        "<button type=\"button\" class=\"btn alt\" data-act=\"download\">Download all my progress (.txt)</button></div>" +
+        "<p class=\"status\" id=\"status\" role=\"status\"></p><p class=\"meta\">Nothing is sent automatically. You press Send in your own email.</p>" +
+        "<details class=\"more\" id=\"textbox\" hidden><summary>The text of your answers</summary><textarea id=\"textarea\" readonly aria-label=\"The text of your answers\"></textarea></details></section>";
+      h += "<section class=\"card\" aria-labelledby=\"nexth\"><p class=\"kicker\">Tomorrow</p><h2 id=\"nexth\">Day " + nd.id + " · " + esc(nd.title) + "</h2><p class=\"why\"><strong>Why this day:</strong> " + esc(nd.why) + "</p>" +
+        "<div class=\"row\"><button type=\"button\" class=\"btn alt\" data-act=\"next-now\">Start Day " + nd.id + " now</button></div><p class=\"meta\">Or come back tomorrow: the page opens it for you.</p></section>";
+      return h;
+    }
+    var id = openDay != null ? openDay : planned;
+    var day = getDay(id) || DATA.days[0];
+    if (day.id !== planned) {
+      h += "<p class=\"banner\">You opened Day " + day.id + " from the list. Your planned day is Day " + planned + ". <button type=\"button\" class=\"btn alt sm\" data-act=\"open-day\" data-day=\"" + planned + "\">Go to Day " + planned + "</button></p>";
+    } else {
+      var last = S.log.length ? S.log[S.log.length - 1] : null;
+      if (last && last.decision === "repeat" && last.day === planned) { h += "<p class=\"banner\">You do this day again: last time it was hard. Second time is where it becomes automatic.</p>"; }
+      if (S.next.extra.length) { h += "<p class=\"banner\">Today, Section 6 has an extra drill on: " + esc(S.next.extra.map(function (x) { return DATA.mistakes[x].label; }).join("; ")) + ".</p>"; }
+    }
+    return h + renderDay(day);
+  }
+  function pyramid() {
+    var rows = [], n = DATA.days.length, size = 5, start = 0;
+    while (start < n) { rows.push(DATA.days.slice(start, start + size)); start += size; size = Math.max(1, size - 1); }
+    var h = "<div class=\"pyr\" role=\"img\" aria-label=\"Your pyramid of blocks: " + daysDone() + " of " + n + " days done\">";
+    for (var i = rows.length - 1; i >= 0; i--) {
+      h += "<div class=\"pyr-row\">";
+      rows[i].forEach(function (d) { h += "<span class=\"blk" + (lastLogFor(d.id) ? " done" : "") + (S.next.day === d.id ? " plan" : "") + "\">" + d.id + "</span>"; });
+      h += "</div>";
+    }
+    return h + "</div>";
+  }
+  function daysHTML() {
+    curDay = null; curW = null;
+    var h = "<section class=\"card\"><h2>The 12 days</h2><p>Each day is about 20 minutes and has the same 7 sections. The page chooses your next day, but you can open any day.</p><ul class=\"list\">";
+    DATA.days.forEach(function (d) {
+      var l = lastLogFor(d.id), rec = DATA.recordings[d.rec];
+      var n = S.log.filter(function (x) { return x.day === d.id; }).length;
+      h += "<li><div class=\"t\"><b>Day " + d.id + " · " + esc(d.title) + "</b><span class=\"meta\">Recording: " + esc(rec.title) + " (" + esc(rec.level) + ")" +
+        (l ? " · done " + n + (n === 1 ? " time" : " times") + ", last on " + esc(l.date) + ", " + l.total + " error(s)" : " · not done yet") +
+        (S.next.day === d.id ? " · your next day" : "") + "</span></div><button type=\"button\" class=\"btn alt sm\" data-act=\"open-day\" data-day=\"" + d.id + "\">Open Day " + d.id + "</button></li>";
+    });
+    return h + "</ul></section>";
+  }
+  function progressHTML() {
+    curDay = null; curW = null;
+    var nm = Object.keys(DATA.mistakes).length;
+    var h = "<h2>Your progress</h2><div class=\"stats\"><div class=\"stat\"><b>" + daysDone() + " / " + DATA.days.length + "</b><span>days done</span></div>" +
+      "<div class=\"stat\"><b>" + streak() + "</b><span>" + (streak() === 1 ? "day" : "days") + " in a row</span></div><div class=\"stat\"><b>" + fixedCount() + " / " + nm + "</b><span>mistakes fixed</span></div></div>";
+    h += "<section class=\"card\"><h3>Your pyramid of blocks</h3><p>As in Cahier 1: one block lights up for each day you finish.</p>" + pyramid() + "</section>";
+    h += "<section class=\"card\"><h3>My mistakes</h3><p>A mistake is fixed when you make no error on it two times in a row.</p><ul class=\"list\">";
+    Object.keys(DATA.mistakes).forEach(function (t) {
+      var st = mistakeStatus(t);
+      h += "<li><div class=\"t\"><b>" + esc(DATA.mistakes[t].label) + "</b><span class=\"meta\">" + esc(st.text) + "</span></div><span class=\"st " + st.state + "\">" + (st.state === "fixed" ? "fixed" : st.state === "new" ? "to do" : "in progress") + "</span></li>";
+    });
+    h += "</ul></section>";
+    h += "<section class=\"card\"><h3>Your sessions</h3>";
+    if (!S.log.length) { h += "<p>No day finished yet. Start with Today.</p>"; }
+    else {
+      h += "<ul class=\"list\">";
+      S.log.slice().reverse().forEach(function (l) {
+        h += "<li><div class=\"t\"><b>" + esc(l.date) + " · Day " + l.day + "</b><span class=\"meta\">" + l.total + " error(s) in Sections 5 and 6 · " + l.hard + " hard, " + l.easy + " easy · " + (l.decision === "repeat" ? "repeat" : l.decision === "drill" ? "move up with an extra drill" : "move up") + "</span></div></li>";
+      });
+      h += "</ul>";
+    }
+    h += "<div class=\"row\"><button type=\"button\" class=\"btn\" data-act=\"download\">Download all my progress (.txt)</button>" +
+      (S.log.length ? "<button type=\"button\" class=\"btn alt\" data-act=\"email-last\">Copy my last day and open an email to Stephen</button>" : "") +
+      "<button type=\"button\" class=\"btn warn\" data-act=\"reset\">Erase everything on this device</button></div>" +
+      "<p class=\"status\" id=\"status\" role=\"status\"></p><p class=\"meta\">Your answers stay in this browser, on this device. Nothing is sent automatically.</p>" +
+      "<details class=\"more\" id=\"textbox\" hidden><summary>The text of your answers</summary><textarea id=\"textarea\" readonly aria-label=\"The text of your answers\"></textarea></details></section>";
+    return h;
+  }
+  function adaptHTML() {
+    curDay = null; curW = null;
+    var nd = getDay(S.next.day);
+    var h = "<section class=\"card sec\"><h2>How this adapts</h2><p>After each section you say: easy, right or hard. The page also counts your errors in Sections 5 and 6. Then it chooses your next day with three rules.</p><ol class=\"rules\">";
+    DATA.adapt.rules.forEach(function (r) { h += "<li>" + esc(r) + "</li>"; });
+    h += "</ol><p>After Day " + DATA.days.length + ", the page gives you your weakest day again until Stephen adds new days.</p>" +
+      "<button type=\"button\" class=\"frbtn\" data-act=\"fr\" aria-expanded=\"false\">Aide en français</button><div class=\"fr\" lang=\"fr\"><p>" + esc(DATA.adapt.frRules) + "</p></div></section>";
+    h += "<section class=\"card\"><h3>Your plan now</h3><p><strong>Next: Day " + nd.id + " · " + esc(nd.title) + "</strong></p>" +
+      "<p>" + (S.next.extra.length ? "Extra drill on: " + esc(S.next.extra.map(function (x) { return DATA.mistakes[x].label; }).join("; ")) + "." : "No extra drill.") + " " + (S.next.stretch ? "Speaking task: harder version." : "Speaking task: normal version.") + "</p>" +
+      "<div class=\"row\"><button type=\"button\" class=\"btn\" data-act=\"tab\" data-view=\"today\">Go to Today</button></div></section>";
+    return h;
+  }
+  function versionHTML() {
+    curDay = null; curW = null;
+    var v = DATA.version, st = DATA.student;
+    var h = "<section class=\"card\"><h2>Version and changes</h2><p class=\"kicker\">Version " + esc(v.number) + " · " + esc(v.date) + "</p><p>This page is a living document. Stephen adds days and updates your profile after your lessons.</p><ul class=\"list\">";
+    v.changes.forEach(function (c) { h += "<li><div class=\"t\"><b>" + esc(c[0]) + "</b><span>" + esc(c[1]) + "</span></div></li>"; });
+    h += "</ul><h3 style=\"margin-top:1em\">Open points</h3><ul>";
+    v.open.forEach(function (o) { h += "<li>" + esc(o) + "</li>"; });
+    h += "</ul></section>";
+    h += "<section class=\"card\"><h3>Your profile on " + esc(v.date) + "</h3><ul><li><strong>Level:</strong> " + esc(st.level) + "</li><li><strong>Goals:</strong> " + esc(st.goals.join("; ")) + "</li><li><strong>Weak points:</strong> " + esc(st.weak.join("; ")) + "</li><li><strong>Recorded mistakes:</strong> " +
+      esc(Object.keys(DATA.mistakes).map(function (t) { return DATA.mistakes[t].label; }).join("; ")) + "</li><li><strong>Note:</strong> " + esc(st.note) + "</li></ul></section>";
+    h += "<section class=\"card\"><h3>The recordings</h3><p>Real human recordings on public pages. They open in a new tab.</p><ul class=\"list\">";
+    Object.keys(DATA.recordings).forEach(function (k) {
+      var r = DATA.recordings[k];
+      var used = DATA.days.filter(function (d) { return d.rec === k; }).map(function (d) { return d.id; });
+      h += "<li><div class=\"t\"><b>" + esc(r.title) + "</b><span class=\"meta\">" + esc(r.src) + " · " + esc(r.level) + " · Day " + used.join(", ") + "</span></div>" + recLink(r, "alt sm") + "</li>";
+    });
+    h += "</ul><p><a href=\"" + esc(DATA.cahierUrl) + "\" target=\"_blank\" rel=\"noopener noreferrer\">Open Cahier 1 (new tab)</a></p></section>";
+    return h;
+  }
+
+  var TABS = [["today", "Today"], ["days", "12 days"], ["progress", "Progress"], ["adapt", "How this adapts"], ["version", "Version and changes"]];
+  function renderTabs() {
+    var h = "";
+    TABS.forEach(function (t) { h += "<button type=\"button\" class=\"tab\" data-act=\"tab\" data-view=\"" + t[0] + "\"" + (view === t[0] ? " aria-current=\"page\"" : "") + ">" + t[1] + "</button>"; });
+    $("#tabs").innerHTML = h;
+  }
+  function render() {
+    renderTabs();
+    resetArmed = false;
+    if (view === "days") { main.innerHTML = daysHTML(); }
+    else if (view === "progress") { main.innerHTML = progressHTML(); }
+    else if (view === "adapt") { main.innerHTML = adaptHTML(); }
+    else if (view === "version") { main.innerHTML = versionHTML(); }
+    else { main.innerHTML = todayHTML(); paint("dict"); paint("pairs"); paint("drill"); }
+  }
+  function renderHeader() {
+    var st = DATA.student;
+    $("#h-name").textContent = st.name + " · Daily practice";
+    $("#h-sub").textContent = "Cahier 2 · the living page · about 20 minutes a day · " + DATA.days.length + " days";
+    var g = "<p class=\"lab\">Your goal</p><p>" + esc(st.goal) + "</p><ul class=\"chips\">";
+    st.goals.forEach(function (x) { g += "<li>" + esc(x) + "</li>"; });
+    $("#h-goal").innerHTML = g + "</ul>";
+    $("#foot").innerHTML = "<p>Fluency Blocks · Le Cercle des Langues · Stephen J. Blackman · Daily practice for " + esc(st.name) + " · version " + esc(DATA.version.number) + ", " + esc(DATA.version.date) + "</p>" +
+      "<p>Your answers stay on this device. Nothing is sent automatically. The voice in Sections 1 and 4 is synthetic. The recordings in Sections 2 and 3 are real people.</p>";
+  }
+
+  /* ---------- events ---------- */
+  function onInput(e) {
+    var el = e.target;
+    if (!el || !el.dataset || !el.dataset.k || !curW) { return; }
+    var k = el.dataset.k;
+    if (el.type === "checkbox") { curW.inp[k] = el.checked; }
+    else if (el.type === "radio") { if (el.checked) { curW.inp[k] = el.value; } }
+    else { curW.inp[k] = el.value; }
+    saveSoon();
+  }
+  main.addEventListener("input", onInput);
+  main.addEventListener("change", onInput);
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest ? e.target.closest("[data-act]") : null;
+    if (!el) { return; }
+    var act = el.dataset.act, i;
+    if (act === "tab") {
+      view = el.dataset.view;
+      if (view === "today") { openDay = null; }
+      render(); window.scrollTo(0, 0);
+    } else if (act === "open-day") {
+      var id = Number(el.dataset.day);
+      openDay = (id === S.next.day) ? null : id;
+      forceOpen = true; view = "today";
+      render(); window.scrollTo(0, 0);
+    } else if (act === "next-now") {
+      forceOpen = true; openDay = null; render(); window.scrollTo(0, 0);
+    } else if (act === "fr") {
+      var sec = el.closest(".sec");
+      if (sec) { var on = sec.classList.toggle("show-fr"); el.setAttribute("aria-expanded", String(on)); el.textContent = on ? "Fermer l'aide en français" : "Aide en français"; }
+    } else if (act === "rate" && curW) {
+      curW.rate["s" + el.dataset.sec] = el.dataset.val;
+      var group = el.parentNode.querySelectorAll(".rbtn");
+      for (i = 0; i < group.length; i++) { var is = group[i] === el; group[i].classList.toggle("on", is); group[i].setAttribute("aria-pressed", String(is)); }
+      save();
+    } else if (act === "speak" && curDay) {
+      speak(curDay.phrases[Number(el.dataset.i)][0]);
+    } else if (act === "dict" && curDay) {
+      speak(curDay.dictation[Number(el.dataset.i)][0]);
+    } else if (act === "peek" && curDay) {
+      var p = document.getElementById("peek" + el.dataset.i);
+      if (p) { p.textContent = curDay.dictation[Number(el.dataset.i)][0]; window.setTimeout(function () { p.textContent = ""; }, 4000); }
+    } else if (act === "speed") {
+      S.slow = !S.slow; save();
+      el.textContent = "Synthetic voice speed: " + (S.slow ? "slow" : "normal");
+      el.setAttribute("aria-pressed", String(!S.slow));
+    } else if (act === "check" && curDay) {
+      check(el.dataset.kind);
+    } else if (act === "finish" && curDay) {
+      finishDay();
+    } else if (act === "email" && curDay) {
+      emailText(dayText(curDay, curW), curDay.id);
+    } else if (act === "email-last") {
+      var l = S.log[S.log.length - 1];
+      if (l) { emailText(l.text, l.day); }
+    } else if (act === "download") {
+      download();
+    } else if (act === "print") {
+      window.print();
+    } else if (act === "reset") {
+      if (!resetArmed) { resetArmed = true; el.textContent = "Press again to erase everything"; setStatus("This erases all your answers and your progress on this device."); }
+      else {
+        try { window.localStorage.removeItem(DATA.storageKey); } catch (err) { /* nothing to erase */ }
+        S = fresh(); openDay = null; forceOpen = false; view = "today"; render(); window.scrollTo(0, 0);
+      }
+    }
+  });
+  window.addEventListener("beforeunload", save);
+
+  renderHeader();
+  render();
+})();
+</script>
+</body>
+</html>
