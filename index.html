@@ -132,6 +132,8 @@ footer{border-top:1px solid var(--line);background:var(--card);padding:16px 0 28
 footer p{margin:0 0 .3em}
 @media (max-width:520px){body{font-size:16px}.stats{grid-template-columns:1fr}.phr-row{align-items:flex-start;flex-direction:column}.blk{width:40px;height:34px}}
 @media print{body{background:#fff;font-size:12pt}.tabs,.btn,.frbtn,.rate,.skip,.strip,.status,.noprint{display:none!important}.top{background:#fff;color:#000;border-bottom:2px solid #000;padding:0 0 8px}.top h1,.top .sub,.top .brand,.goal p,.goal .lab,.chips li{color:#000}.goal{background:#fff;border:1px solid #000}.card{box-shadow:none;border:1px solid #888;break-inside:avoid}details.ans{display:none}main{padding-top:8px}}
+
+.case21{background:#edf1f6;border-left:4px solid #365878;border-radius:0 9px 9px 0;padding:.9rem;margin:0 0 .9rem}.case21 .kicker{color:#345476}.case21 h4{font:700 1.25rem Georgia,serif;margin:.24rem 0 .6rem}.case21 details{margin:.48rem 0}.case21 summary{cursor:pointer;min-height:44px;padding:.55rem 0}
 </style>
 </head>
 <body id="artifacts-component-root-html">
@@ -166,9 +168,10 @@ var DATA = {
   cahierUrl: "https://jerome-foundation-blocks.netlify.app/",
   voice: {lang: "en-GB", slow: 0.8, normal: 1},
   version: {
-    number: "2.0",
-    date: "4 Dec 2026",
+    number: "2.1",
+    date: "20 Dec 2026",
     changes: [
+      ["20 Dec 2026 · version 2.1", "Added a 12-day housing-refurbishment evidence case and practice follow-ups. Existing answers, progress and checks are unchanged."],
       ["4 Dec 2026 · version 2.0", "First daily practice page. It turns Cahier 1 (La fondation des blocs) into 12 days of about 20 minutes, built from the profile of 4 Dec 2026 and the mistakes recorded in class."],
       ["4 Dec 2026 · recordings", "6 British Council LearnEnglish recordings (4 at B1, 2 at B2) and the BBC programme already named in Cahier 1. Human voices for listening and shadowing. Synthetic voice for phrases and dictation only, with a label."],
       ["Before · version 1", "Cahier 1: present perfect continuous, describing a table, listening bonus, bootcamp bonus, five irregular verbs."]
@@ -814,6 +817,7 @@ var DATA = {
       "<div class=\"fr\" lang=\"fr\"><p>" + esc(sc.fr) + "</p>" + (extraFr ? "<p>" + esc(extraFr) + "</p>" : "") + "</div>" +
       rating(n, W) + "</section>";
   }
+  var WORK_CASES = [["Set the scope", "Tell a bootcamp partner what you have been analysing and for how long. Distinguish an ongoing analysis from one check you have already finished.", "I’ve been analysing energy use in refurbished homes for three months. I’ve checked the meter coverage so far.", "Which part of your analysis is still in progress?"], ["Read the table before drawing a conclusion", "Explain to a colleague what a row and a column represent. Identify one missing value and say why you would not fill it with zero.", "Each row represents one block of flats. The energy column gives annual usage in kWh. One value is missing, so I would check the source before replacing it.", "How could treating a missing meter reading as zero change the result?"], ["Ask a data trainer for clarification", "Ask a trainer about a missing-value rule in the example table. Use one direct question and one embedded question.", "What does this flag mean? Could you explain how we should handle a missing meter reading?", "How would you check whether the flag means missing or not applicable?"], ["Request the evidence you need", "Ask a colleague for before-and-after energy use and the number of occupied homes for the same periods. Give a deadline and say why you need the file.", "Could you send me the energy readings and occupancy figures by Friday? I need them to compare the two periods fairly.", "What would you ask for if the two files cover different dates?"], ["Explain a change in the chart", "Compare the fictional before-and-after figures aloud. Name the unit and explain the difference between a percentage drop and a drop in percentage points.", "Energy use fell by 20%, from 200 to 160 kWh/m². The share of homes meeting the target rose by 15 percentage points, from 60% to 75%.", "Which figure is a percentage change, and which is measured in percentage points?"], ["Separate finished checks from ongoing work", "Give a two-line project update: say what you checked last week, then what you have been checking since then.", "Last week I checked the baseline. Since then, I’ve been checking whether the dates and footprints match.", "Which checks would you finish before sharing the chart?"], ["Choose an AI task, and explain one limit", "Explain to a bootcamp partner what you could ask an AI tool to help with using a fictional dataset. Name one check you would still do yourself.", "I could ask it to flag missing values, but I would verify the original records before making a recommendation.", "Why would you use sample data rather than upload real household records?"], ["Explain why energy use might have changed", "Give one possible explanation and one caveat. Do not present the chart as evidence that a specific measure caused the change.", "Better insulation could have reduced heating demand. We also need to consider the weather and the number of occupied flats.", "What information would help you tell those explanations apart?"], ["Brief the local authority on growth", "Report the change in the count of homes meeting the energy target, using by and compared with. Add a caveat about the comparison.", "The number of homes meeting the target has grown by 15, from 60 to 75, compared with the baseline. I would check that both periods cover the same 100 homes.", "Did the count rise by 15 homes, 15 percent, or 25 percent? Explain the difference."], ["Recommend where to look next", "The team can review meter coverage or ask residents about comfort. Recommend which should come first for the energy claim, and explain what the other check could add.", "I’d check meter coverage first to make sure the comparison is fair. A resident survey could tell us about comfort, which the energy figures don’t measure.", "What would make you change that recommendation?"], ["Turn the evidence into a short recommendation", "Describe your steps in order: check the baseline, compare the same group, explain the result, then recommend one next action.", "First I checked the baseline. Then I compared the same group of homes. Energy use fell, but I’d check the weather before claiming the refurbishment caused the drop.", "What would you put on the chart to make the comparison clear?"], ["Le Wagon rehearsal: defend a chart", "Give a 60-second briefing: what you measured, what changed, one limit and what you would do next. Then answer the follow-up without reading.", "The chart shows energy use before and after refurbishment. Use fell from 200 to 160 kWh/m². It’s a useful signal, but not proof of cause. I would check weather and occupancy next.", "What evidence would convince you that the refurbishment, rather than a mild winter, drove the result?"]];
   function renderDay(day) {
     var W = work(day.id);
     curDay = day; curW = W;
@@ -901,9 +905,14 @@ var DATA = {
 
     /* 7 speaking */
     var stretchOn = planned && S.next.stretch;
-    b = "<p class=\"inst\">" + esc(day.speak.task) + "</p>";
+    var wc = WORK_CASES[day.id - 1];
+    b = "<div class=\"case21\"><p class=\"kicker\">Work case · Housing refurbishment evidence · Fictional data</p><h4>" + esc(wc[0]) + "</h4>" +
+      "<p>" + esc(wc[1]) + "</p><details class=\"more\"><summary>Open the model first, then adapt it</summary><p>" + esc(wc[2]) + "</p></details>" +
+      "<details class=\"more\"><summary>Answer a follow-up without reading</summary><p>" + esc(wc[3]) + "</p></details></div>" +
+      "<details class=\"more\"><summary>Extra practice: original speaking task</summary><p>" + esc(day.speak.task) + "</p></details>";
+
     b += "<details class=\"more\"" + (stretchOn ? " open" : "") + "><summary>" + (stretchOn ? "Your harder version today (your last day was easy)" : "Too easy? The harder version") + "</summary><p>" + esc(day.speak.stretch) + "</p></details>";
-    b += "<p><strong>Self-check.</strong> Tick what is true.</p>";
+    b += "<p><strong>Self-check.</strong> Tick the original task checklist only if you did that task. You can put keywords from the new work case in the same Notes box.</p>";
     day.speak.check.forEach(function (c, i) { b += tick("s7c" + i, c, W); });
     b += "<label for=\"s7n\" style=\"display:block;margin-top:.7em\">Notes (optional): key words only, no full sentences.</label><textarea id=\"s7n\" data-k=\"s7n\">" + esc(W.inp.s7n || "") + "</textarea>";
     h += section(7, day, W, b, "");
