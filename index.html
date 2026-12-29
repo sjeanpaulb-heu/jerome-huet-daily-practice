@@ -134,6 +134,9 @@ footer p{margin:0 0 .3em}
 @media print{body{background:#fff;font-size:12pt}.tabs,.btn,.frbtn,.rate,.skip,.strip,.status,.noprint{display:none!important}.top{background:#fff;color:#000;border-bottom:2px solid #000;padding:0 0 8px}.top h1,.top .sub,.top .brand,.goal p,.goal .lab,.chips li{color:#000}.goal{background:#fff;border:1px solid #000}.card{box-shadow:none;border:1px solid #888;break-inside:avoid}details.ans{display:none}main{padding-top:8px}}
 
 .case21{background:#edf1f6;border-left:4px solid #365878;border-radius:0 9px 9px 0;padding:.9rem;margin:0 0 .9rem}.case21 .kicker{color:#345476}.case21 h4{font:700 1.25rem Georgia,serif;margin:.24rem 0 .6rem}.case21 details{margin:.48rem 0}.case21 summary{cursor:pointer;min-height:44px;padding:.55rem 0}
+.blocks,.use{margin:.5em 0 0;font-size:.9rem;line-height:1.5;color:var(--ink2)}
+.blocks a{color:inherit}
+.blocks a.on{font-weight:700;text-decoration:none}
 </style>
 </head>
 <body id="artifacts-component-root-html">
@@ -812,7 +815,9 @@ var DATA = {
     if (sc.badge === "human") { badge = "<p class=\"badge human\">Human recording only. No synthetic voice here.</p>"; }
     return "<section class=\"card sec\" id=\"sec" + n + "\" aria-labelledby=\"sec" + n + "h\">" +
       "<div class=\"sec-head\"><span class=\"num\" aria-hidden=\"true\">" + n + "</span><div><h3 id=\"sec" + n + "h\">" + esc(sc.t) + "</h3>" +
-      "<p class=\"meta\">Section " + n + " · " + esc(sc.a) + " · " + mins + " min</p></div></div>" + badge + body +
+      "<p class=\"meta\">Section " + n + " · " + esc(sc.a) + " · " + mins + " min</p></div></div>" +
+      "<p class=\"blocks\"><strong>Blocks on this page:</strong> " + DATA.sections.map(function (x, k) { return "<a href=\"#sec" + (k + 1) + "\"" + (k + 1 === n ? " class=\"on\" aria-current=\"step\"" : "") + ">" + (k + 1) + " " + esc(x.t) + "</a>"; }).join("<span aria-hidden=\"true\"> · </span>") + "</p>" +
+      "<p class=\"use\"><strong>What to do, and with what:</strong> " + esc(sc.a) + ". Use the structure of the day: " + esc(day.title) + ". Say every sentence aloud before you write or tick it.</p>" + badge + body +
       "<button type=\"button\" class=\"frbtn\" data-act=\"fr\" aria-expanded=\"false\">Aide en français</button>" +
       "<div class=\"fr\" lang=\"fr\"><p>" + esc(sc.fr) + "</p>" + (extraFr ? "<p>" + esc(extraFr) + "</p>" : "") + "</div>" +
       rating(n, W) + "</section>";
